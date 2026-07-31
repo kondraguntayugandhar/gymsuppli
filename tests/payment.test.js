@@ -34,7 +34,7 @@ function postJson(path, body) {
 async function runPaymentTests() {
   console.log('--- RUNNING PAYMENT TESTS ---');
 
-  // Create a pending order in DB for payment testing
+  // Create a pending order with order_items in DB for payment testing
   const order_uid = 'GS-TEST-' + Math.floor(100000 + Math.random() * 900000);
   const rzpOrderId = 'order_test_' + Date.now();
   const info = db.prepare(`
@@ -43,6 +43,8 @@ async function runPaymentTests() {
   `).run(order_uid, 'Test User', 'testpay@example.com', '9876543210', '123 Test St', 'Mumbai', '400001', 'Razorpay', 'Pending', rzpOrderId, 1000, 0, 1000);
 
   const orderId = info.lastInsertRowid;
+  const variant = db.prepare('SELECT id, price FROM variants LIMIT 1').get();
+  db.prepare('INSERT INTO order_items (order_id, variant_id, quantity, price_at_purchase) VALUES (?, ?, 1, ?)').run(orderId, variant.id, variant.price);
 
   // Test 1: Tampered signature rejection
   const tamperedRes = await postJson('/api/payment/verify', {

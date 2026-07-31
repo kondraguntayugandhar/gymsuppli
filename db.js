@@ -60,9 +60,9 @@ function initDatabase() {
       address TEXT NOT NULL,
       city TEXT NOT NULL,
       pincode TEXT NOT NULL,
-      status TEXT DEFAULT 'Placed', -- 'Placed', 'Packed', 'Shipped', 'Delivered', 'Cancelled'
+      status TEXT DEFAULT 'Placed',
       payment_method TEXT NOT NULL,
-      payment_status TEXT DEFAULT 'Pending', -- 'Pending', 'Paid', 'Failed', 'Refunded'
+      payment_status TEXT DEFAULT 'Pending',
       razorpay_order_id TEXT,
       razorpay_payment_id TEXT,
       razorpay_signature TEXT,
@@ -112,6 +112,18 @@ function initDatabase() {
     );
   `);
 
+  // Column migration check for existing DB files
+  const columns = db.prepare("PRAGMA table_info(orders)").all().map(c => c.name);
+  if (!columns.includes('razorpay_order_id')) {
+    try { db.exec("ALTER TABLE orders ADD COLUMN razorpay_order_id TEXT"); } catch (e) { }
+  }
+  if (!columns.includes('razorpay_payment_id')) {
+    try { db.exec("ALTER TABLE orders ADD COLUMN razorpay_payment_id TEXT"); } catch (e) { }
+  }
+  if (!columns.includes('razorpay_signature')) {
+    try { db.exec("ALTER TABLE orders ADD COLUMN razorpay_signature TEXT"); } catch (e) { }
+  }
+
   seedData();
 }
 
@@ -131,7 +143,7 @@ function seedData() {
     const attrCapsules = insertAttr.run('Capsule Count').lastInsertRowid;
 
     const insertProd = db.prepare('INSERT INTO products (category_id, name, brand, description, base_image, is_featured) VALUES (?, ?, ?, ?, ?, ?)');
-    
+
     const pCreatine = insertProd.run(
       catAmino,
       'Micronized Creatine Monohydrate',
@@ -162,7 +174,7 @@ function seedData() {
     const insertProdAttr = db.prepare('INSERT INTO product_attributes (product_id, attribute_id) VALUES (?, ?)');
     insertProdAttr.run(pCreatine, attrWeight);
     insertProdAttr.run(pCreatine, attrFlavour);
-    
+
     insertProdAttr.run(pWhey, attrWeight);
     insertProdAttr.run(pWhey, attrFlavour);
 

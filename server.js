@@ -1022,6 +1022,4 @@ app.use((err, req, res, next) => {
   res.status(500).json({ success: false, message: err.message || 'Internal Server Error' });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 GymSuppli server listening at http://localhost:${PORT}`);
-});
+export default app;
