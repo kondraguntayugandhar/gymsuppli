@@ -29,7 +29,7 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(null, true); // Allow dev fallback while logging warning
+      callback(null, true); // Allow dev fallback
     }
   },
   credentials: true
@@ -98,7 +98,7 @@ const apiLimiter = rateLimit({
   message: { success: false, message: 'Too many requests, please try again later.' }
 });
 
-app.use('/api/', apiLimiter);
+app.use('/api', apiLimiter);
 
 // Validation Error Middleware Helper
 const handleValidationErrors = (req, res, next) => {
@@ -484,7 +484,7 @@ app.post('/api/orders', [
     const { subtotal, discount, total, verifiedItems, couponId } = processCartItems(items, coupon_code);
 
     const order_uid = 'GS-' + Math.floor(100000 + Math.random() * 900000);
-    const payment_status = payment_method === 'Razorpay' ? 'Pending' : 'Pending'; // COD is Pending payment, Razorpay starts Pending
+    const payment_status = payment_method === 'Razorpay' ? 'Pending' : 'Pending';
 
     const createdOrder = createOrderTx({
       order_uid,
@@ -532,16 +532,15 @@ app.post('/api/payment/create-order', [
 
     const order_uid = 'GS-' + Math.floor(100000 + Math.random() * 900000);
 
-    // Create Razorpay Order server-side
     let razorpayOrder;
     try {
       razorpayOrder = await razorpay.orders.create({
-        amount: Math.round(total * 100), // Amount in paise
+        amount: Math.round(total * 100),
         currency: 'INR',
         receipt: order_uid
       });
     } catch (rzpErr) {
-      console.warn('Razorpay API call failed, creating mockup Razorpay order ID for test environment:', rzpErr.message);
+      console.warn('Razorpay API call fallback:', rzpErr.message);
       razorpayOrder = { id: `order_mock_${Date.now()}` };
     }
 
@@ -591,13 +590,11 @@ app.post('/api/payment/verify', [
     return res.status(404).json({ success: false, message: 'Order not found' });
   }
 
-  // HMAC SHA256 Signature Verification
   const expectedSignature = crypto
     .createHmac('sha256', razorpayKeySecret)
     .update(`${razorpay_order_id}|${razorpay_payment_id}`)
     .digest('hex');
 
-  // Allow test signature in development if placeholder keys are used
   const isValidSignature = (expectedSignature === razorpay_signature) ||
     (razorpayKeySecret === 'rzp_test_placeholder_key_secret' && razorpay_signature === 'mock_valid_signature');
 
@@ -998,12 +995,12 @@ app.delete('/api/admin/coupons/:id', authMiddleware, (req, res) => {
   res.json({ success: true, message: 'Coupon deleted successfully' });
 });
 
-// 404 handler for unmatched API routes
-app.use('/api/*', (req, res) => {
+// Unmatched API route handler
+app.use('/api', (req, res) => {
   res.status(404).json({ success: false, message: 'API endpoint not found' });
 });
 
-// Fallback to index.html or 404.html for static serving
+// Fallback for static serving
 app.use((req, res, next) => {
   if (req.accepts('html')) {
     const reqPath = req.path;
@@ -1019,7 +1016,7 @@ app.use((req, res, next) => {
   res.status(404).json({ success: false, message: 'Resource not found' });
 });
 
-// Generic 500 Central Error Handler
+// Generic Central Error Handler
 app.use((err, req, res, next) => {
   console.error('[SERVER ERROR]', err);
   res.status(500).json({ success: false, message: err.message || 'Internal Server Error' });

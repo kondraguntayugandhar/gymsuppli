@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const loginSection = document.getElementById('loginSection');
   const adminDashboard = document.getElementById('adminDashboard');
   const adminLoginForm = document.getElementById('adminLoginForm');
+  const btnExportCsv = document.getElementById('btnExportCsv');
+  const changePasswordForm = document.getElementById('changePasswordForm');
 
   const token = localStorage.getItem('gymsuppli_admin_token');
   if (token) {
@@ -58,6 +60,63 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Change Password Handler
+  if (changePasswordForm) {
+    changePasswordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const currentPassword = document.getElementById('currentPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (newPassword !== confirmPassword) {
+        return App.showToast('New passwords do not match', 'info');
+      }
+
+      try {
+        const res = await fetch('/api/admin/change-password', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('gymsuppli_admin_token')}`
+          },
+          body: JSON.stringify({ currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (data.success) {
+          App.showToast(data.message, 'success');
+          changePasswordForm.reset();
+        } else {
+          App.showToast(data.message || 'Failed to change password', 'info');
+        }
+      } catch (err) {
+        console.error('Password change error:', err);
+        App.showToast('Error changing password', 'info');
+      }
+    });
+  }
+
+  // CSV Export Handler
+  if (btnExportCsv) {
+    btnExportCsv.addEventListener('click', async () => {
+      try {
+        const res = await fetch('/api/admin/orders/export', {
+          headers: { 'Authorization': `Bearer ${localStorage.getItem('gymsuppli_admin_token')}` }
+        });
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gymsuppli_orders_${Date.now()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (err) {
+        console.error('CSV Export error:', err);
+        App.showToast('Failed to export CSV', 'info');
+      }
+    });
+  }
+
   // Dashboard API load
   async function loadDashboardMetrics() {
     try {
@@ -75,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
           lowStockTable.innerHTML = data.lowStockVariants.map(v => `
             <tr>
               <td>${v.product_name}</td>
-              <td>${Object.entries(v.attribute_values).map(([k,val]) => `${k}: ${val}`).join(' | ')}</td>
+              <td>${Object.entries(v.attribute_values).map(([k, val]) => `${k}: ${val}`).join(' | ')}</td>
               <td><span style="color: #ef4444; font-weight: 700;">${v.stock} units</span></td>
               <td>₹${v.price}</td>
             </tr>
@@ -133,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Add Product Form
+  // Add Product Form with Image File Upload
   const addProdForm = document.getElementById('addProdForm');
   if (addProdForm) {
     addProdForm.addEventListener('submit', async (e) => {
@@ -142,23 +201,48 @@ document.addEventListener('DOMContentLoaded', () => {
       const brand = document.getElementById('newProdBrand').value.trim();
       const category_id = document.getElementById('newProdCategory').value;
       const description = document.getElementById('newProdDesc').value.trim();
+      const fileInput = document.getElementById('newProdImageFile');
+
       const attrKey = document.getElementById('newAttrKey').value.trim() || 'Weight';
       const attrVal = document.getElementById('newAttrVal').value.trim() || '500g';
       const price = parseFloat(document.getElementById('newVarPrice').value);
       const stock = parseInt(document.getElementById('newVarStock').value);
       const sku = document.getElementById('newVarSku').value.trim();
 
+      let base_image = '/images/creatine.jpg';
+
+      // Upload file if selected
+      if (fileInput && fileInput.files.length > 0) {
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+
+        try {
+          const uploadRes = await fetch('/api/admin/upload', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('gymsuppli_admin_token')}` },
+            body: formData
+          });
+          const uploadData = await uploadRes.json();
+          if (uploadData.success) {
+            base_image = uploadData.imageUrl;
+          }
+        } catch (err) {
+          console.error('Image upload error:', err);
+        }
+      }
+
       const payload = {
         name,
         brand,
         category_id,
         description,
-        base_image: '/images/creatine.jpg',
+        base_image,
         variants: [{
           attribute_values: { [attrKey]: attrVal },
           price,
           stock,
-          sku: sku || 'SKU-' + Date.now()
+          sku: sku || 'SKU-' + Date.now(),
+          image: base_image
         }]
       };
 
@@ -206,6 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <option value="Packed" ${o.status === 'Packed' ? 'selected' : ''}>Packed</option>
                   <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
                   <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                  <option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
                 </select>
               </td>
               <td>${new Date(o.created_at).toLocaleDateString()}</td>

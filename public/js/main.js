@@ -126,4 +126,63 @@ const App = {
   setCookie(name, value, days = 30) {
     const d = new Date();
     d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
-    document.cookie
+    document.cookie = `${name}=${encodeURIComponent(value)};expires=${d.toUTCString()};path=/;SameSite=Lax;Secure`;
+  },
+
+  getCookie(name) {
+    const cname = name + '=';
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const ca = decodedCookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+      let c = ca[i].trim();
+      if (c.indexOf(cname) === 0) return c.substring(cname.length, c.length);
+    }
+    return '';
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  App.loadConfig();
+  App.updateCartBadge();
+
+  // Search input in navbar listener
+  const navSearchForm = document.getElementById('navSearchForm');
+  if (navSearchForm) {
+    navSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const queryInput = document.getElementById('navSearchInput');
+      const query = queryInput ? queryInput.value.trim() : '';
+      if (query) {
+        window.location.href = `/category.html?search=${encodeURIComponent(query)}`;
+      }
+    });
+  }
+
+  // Newsletter submission listener
+  const newsForm = document.getElementById('newsletterForm');
+  if (newsForm) {
+    newsForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsEmail');
+      const email = emailInput ? emailInput.value.trim() : '';
+      if (!email) return;
+
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data.success) {
+          App.showToast(data.message);
+          newsForm.reset();
+        } else {
+          App.showToast(data.message, 'info');
+        }
+      } catch (err) {
+        console.error('Newsletter error:', err);
+      }
+    });
+  }
+});

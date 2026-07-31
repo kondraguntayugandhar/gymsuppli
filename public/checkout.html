@@ -110,4 +110,57 @@
             </label>
           </div>
 
-          <button type="submit" id="submit
+          <button type="submit" id="submitOrderBtn" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 14px;">
+            🔒 Complete & Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Summary Sidebar -->
+      <div class="glass-panel cart-summary" style="height: fit-content;">
+        <h3 style="margin-bottom: 20px;">Cart Summary</h3>
+        <div id="summaryItems" style="max-height: 240px; overflow-y: auto; margin-bottom: 20px;">
+          <!-- Loaded via checkout.js -->
+        </div>
+
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Subtotal</span>
+          <span id="summarySubtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Discount</span>
+          <span id="summaryDiscount" style="color: var(--primary-neon);">-₹0</span>
+        </div>
+        <div class="summary-row">
+          <span style="color: var(--text-muted);">Delivery</span>
+          <span style="color: var(--primary-neon);">FREE</span>
+        </div>
+        <hr style="border-color: var(--border-color); margin: 16px 0;" />
+        <div class="summary-row" style="font-size: 1.3rem; font-weight: 800;">
+          <span>Total</span>
+          <span id="summaryTotal" style="color: var(--primary-neon);">₹0</span>
+        </div>
+
+        <div style="margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+          <div class="fssai-display">FSSAI Lic No: 10020022001482</div>
+          <div>All prices include 18% GST</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="margin-top: 60px; padding: 40px 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+    <div style="margin-bottom: 12px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+      <a href="/privacy-policy.html" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
+      <a href="/terms-and-conditions.html" style="color: var(--text-muted); text-decoration: none;">Terms & Conditions</a>
+      <a href="/return-refund-policy.html" style="color: var(--text-muted); text-decoration: none;">Return & Refund Policy</a>
+    </div>
+    <div class="fssai-display" style="margin-bottom: 8px;">FSSAI Lic No: 10020022001482</div>
+    <div>&copy; 2026 GymSuppli. All rights reserved.</div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const btnAddToCart = document.getElementById('btnAddToCart');
   const btnBuyNow = document.getElementById('btnBuyNow');
   const descContent = document.getElementById('tabDesc');
+  const relatedGrid = document.getElementById('relatedProductsGrid');
 
   try {
     const res = await fetch(`/api/products/${productId}`);
@@ -27,6 +28,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!data.success || !data.product) return;
 
     currentProduct = data.product;
+
+    // Dynamic SEO title & meta description
+    document.title = `${currentProduct.name} (${currentProduct.brand}) — GymSuppli`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', `${currentProduct.name} by ${currentProduct.brand}. ${currentProduct.description.substring(0, 150)}...`);
+    }
+
+    // Dynamic schema.org JSON-LD structured data
+    injectProductSchema(currentProduct);
 
     // Render basic info
     if (prodTitle) prodTitle.textContent = currentProduct.name;
@@ -37,8 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Build attribute selector groups
     const attributeKeys = currentProduct.attributes.map(a => a.name);
-    
-    // Default select first variant
+
     if (currentProduct.variants.length > 0) {
       currentVariant = currentProduct.variants[0];
       selectedAttributes = { ...currentVariant.attribute_values };
@@ -47,8 +57,69 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderVariantSelectors(attributeKeys);
     updateVariantDisplay();
 
+    // Fetch related products
+    loadRelatedProducts(productId);
+
   } catch (err) {
     console.error('Error fetching product details:', err);
+  }
+
+  function injectProductSchema(product) {
+    const existing = document.getElementById('jsonLdProductSchema');
+    if (existing) existing.remove();
+
+    const minPrice = product.variants.length > 0 ? Math.min(...product.variants.map(v => v.price)) : 0;
+    const schema = {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": product.name,
+      "image": [window.location.origin + product.base_image],
+      "description": product.description,
+      "brand": {
+        "@type": "Brand",
+        "name": product.brand
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": window.location.href,
+        "priceCurrency": "INR",
+        "price": minPrice,
+        "availability": "https://schema.org/InStock"
+      }
+    };
+
+    const script = document.createElement('script');
+    script.id = 'jsonLdProductSchema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
+  }
+
+  async function loadRelatedProducts(id) {
+    if (!relatedGrid) return;
+    try {
+      const res = await fetch(`/api/products/${id}/related`);
+      const data = await res.json();
+      if (data.success && data.products.length > 0) {
+        relatedGrid.innerHTML = data.products.map(p => `
+          <div class="glass-panel" style="padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+            <img src="${p.base_image}" alt="${p.name}" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; margin-bottom: 12px;" />
+            <div>
+              <div style="font-size: 0.75rem; color: var(--cyan-accent); font-weight: 600;">${p.brand}</div>
+              <h4 style="font-size: 1rem; margin: 4px 0 8px;"><a href="/product.html?id=${p.id}" style="color: #fff; text-decoration: none;">${p.name}</a></h4>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+              <span style="font-weight: 700; color: var(--primary-neon);">₹${(p.min_price || 0).toLocaleString()}</span>
+              <a href="/product.html?id=${p.id}" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;">View</a>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        relatedGrid.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">No related products found in this category.</div>';
+      }
+    } catch(e) {
+      console.error('Related products fetch error:', e);
+    }
   }
 
   function renderVariantSelectors(attributeKeys) {
@@ -56,7 +127,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     variantContainer.innerHTML = '';
 
     attributeKeys.forEach(key => {
-      // Find unique values for this attribute across all variants
       const values = [...new Set(currentProduct.variants.map(v => v.attribute_values[key]).filter(Boolean))];
       if (values.length === 0) return;
 
@@ -69,21 +139,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             <button class="pill-btn ${selectedAttributes[key] === val ? 'active' : ''}" data-key="${key}" data-val="${val}">
               ${val}
             </button>
-          `).map(str => str).join('')}
+          `).join('')}
         </div>
       `;
       variantContainer.appendChild(group);
     });
 
-    // Pill click handler
     variantContainer.querySelectorAll('.pill-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const key = e.target.getAttribute('data-key');
         const val = e.target.getAttribute('data-val');
 
         selectedAttributes[key] = val;
-
-        // Update active class on siblings
         e.target.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
         e.target.classList.add('active');
 
@@ -93,7 +160,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function findMatchingVariant() {
-    // Find variant matching selectedAttributes
     const matched = currentProduct.variants.find(v => {
       return Object.keys(selectedAttributes).every(key => v.attribute_values[key] === selectedAttributes[key]);
     });
@@ -101,7 +167,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (matched) {
       currentVariant = matched;
     } else {
-      // Fallback to first variant if exact combo not found
       currentVariant = currentProduct.variants[0];
     }
     updateVariantDisplay();
@@ -128,7 +193,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // Stepper handlers
   if (btnMinus) {
     btnMinus.addEventListener('click', () => {
       if (quantity > 1) {
@@ -149,11 +213,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Add to Cart
   if (btnAddToCart) {
     btnAddToCart.addEventListener('click', () => {
       if (!currentVariant) return;
-      const attrLabel = Object.entries(currentVariant.attribute_values).map(([k,v]) => `${k}: ${v}`).join(' | ');
+      const attrLabel = Object.entries(currentVariant.attribute_values).map(([k, v]) => `${k}: ${v}`).join(' | ');
       App.addToCart(
         currentVariant.id,
         currentProduct.id,
@@ -166,11 +229,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Buy Now (Adds to cart & redirects directly to checkout)
   if (btnBuyNow) {
     btnBuyNow.addEventListener('click', () => {
       if (!currentVariant) return;
-      const attrLabel = Object.entries(currentVariant.attribute_values).map(([k,v]) => `${k}: ${v}`).join(' | ');
+      const attrLabel = Object.entries(currentVariant.attribute_values).map(([k, v]) => `${k}: ${v}`).join(' | ');
       App.addToCart(
         currentVariant.id,
         currentProduct.id,
@@ -184,7 +246,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Tabbed Content Switcher
   const tabBtns = document.querySelectorAll('.tab-btn');
   const tabContents = document.querySelectorAll('.tab-content');
 

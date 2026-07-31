@@ -21,7 +21,11 @@
       <li><a href="/contact.html" class="nav-link">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="/cart.html" class="icon-btn" title="View Cart">
+      <form id="navSearchForm" style="display: flex; align-items: center; margin-right: 12px;">
+        <input type="text" id="navSearchInput" placeholder="Search supplements..." style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(15, 23, 42, 0.6); color: #fff; font-size: 0.85rem;" aria-label="Search products" />
+        <button type="submit" style="background: none; border: none; cursor: pointer; font-size: 1.1rem; margin-left: -30px; color: var(--text-muted);" aria-label="Submit search">🔍</button>
+      </form>
+      <a href="/cart.html" class="icon-btn" title="View Cart" aria-label="View Cart">
         🛒
         <span class="cart-badge" style="display: none;">0</span>
       </a>
@@ -71,7 +75,7 @@
         <div>
           <div class="brand-logo" style="margin-bottom: 16px;"><span>GYM</span>SUPPLI</div>
           <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">Your trusted destination for premium sports nutrition, high-potency vitamins, and gym essentials.</p>
-          <p style="color: var(--cyan-accent); font-size: 0.8rem;">FSSAI Lic. No: 10020022001482</p>
+          <p class="fssai-display" style="color: var(--cyan-accent); font-size: 0.8rem;">FSSAI Lic. No: 10020022001482</p>
           <p style="color: var(--cyan-accent); font-size: 0.8rem;">GSTIN: 27AAAAA0000A1Z5</p>
         </div>
         <div>
@@ -91,7 +95,7 @@
           <h4 style="margin-bottom: 14px;">Subscribe to Newsletter</h4>
           <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;">Get exclusive discount coupons & fitness tips.</p>
           <form id="newsletterForm" style="display: flex; gap: 8px;">
-            <input type="email" id="newsEmail" class="form-input" placeholder="your@email.com" required style="padding: 8px; font-size: 0.85rem;" />
+            <input type="email" id="newsEmail" class="form-input" placeholder="your@email.com" required style="padding: 8px; font-size: 0.85rem;" aria-label="Newsletter email address" />
             <button type="submit" class="btn btn-primary" style="padding: 8px 12px; font-size: 0.85rem;">Join</button>
           </form>
         </div>

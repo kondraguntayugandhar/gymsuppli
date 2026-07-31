@@ -32,14 +32,14 @@
     <div id="loginSection" class="glass-panel" style="max-width: 440px; margin: 60px auto; padding: 40px;">
       <h2 style="margin-bottom: 8px; text-align: center;">Admin Portal Authentication</h2>
       <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-bottom: 24px;">Default Credentials: <code>admin</code> / <code>adminpassword</code></p>
-      
+
       <form id="adminLoginForm">
         <div class="form-group">
-          <label class="form-label">Username</label>
+          <label class="form-label" for="adminUser">Username</label>
           <input type="text" id="adminUser" class="form-input" value="admin" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Password</label>
+          <label class="form-label" for="adminPass">Password</label>
           <input type="password" id="adminPass" class="form-input" value="adminpassword" required />
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In to Dashboard</button>
@@ -65,11 +65,12 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <div style="display: flex; gap: 10px; border-bottom: 1px solid var(--border-color);">
+      <div style="display: flex; gap: 10px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap;">
         <div class="admin-tab active" data-target="viewOverview">Dashboard Overview</div>
         <div class="admin-tab" data-target="viewProducts">Products & Variants</div>
         <div class="admin-tab" data-target="viewOrders">Orders & Fulfillment</div>
         <div class="admin-tab" data-target="viewCoupons">Discount Coupons</div>
+        <div class="admin-tab" data-target="viewSecurity">Security & Password</div>
       </div>
 
       <!-- Tab 1: Overview -->
@@ -94,7 +95,7 @@
 
       <!-- Tab 2: Products Management -->
       <div class="admin-view" id="viewProducts">
-        <div style="display: grid; grid-template-columns: 1fr 360px; gap: 30px;">
+        <div style="display: grid; grid-template-columns: 1fr 380px; gap: 30px;">
           <div class="glass-panel" style="padding: 24px; overflow-x: auto;">
             <h3 style="margin-bottom: 16px;">Product Catalog</h3>
             <table class="cart-table">
@@ -117,51 +118,56 @@
           <!-- Add Product Form -->
           <div class="glass-panel" style="padding: 24px;">
             <h3 style="margin-bottom: 16px; color: var(--primary-neon);">Add New Product</h3>
-            <form id="addProdForm">
+            <form id="addProdForm" enctype="multipart/form-data">
               <div class="form-group">
-                <label class="form-label">Product Name</label>
+                <label class="form-label" for="newProdName">Product Name *</label>
                 <input type="text" id="newProdName" class="form-input" placeholder="e.g. BCAA 2:1:1 Powder" required />
               </div>
               <div class="form-group">
-                <label class="form-label">Brand</label>
+                <label class="form-label" for="newProdBrand">Brand *</label>
                 <input type="text" id="newProdBrand" class="form-input" value="GymSuppli Lab" required />
               </div>
               <div class="form-group">
-                <label class="form-label">Category</label>
-                <select id="newProdCategory" class="sort-select">
+                <label class="form-label" for="newProdCategory">Category</label>
+                <select id="newProdCategory" class="sort-select" style="width: 100%;">
                   <option value="1">Amino Acids & Creatine</option>
                   <option value="2">Whey & Proteins</option>
                   <option value="3">Vitamins & Wellness</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label">Description</label>
+                <label class="form-label" for="newProdDesc">Description *</label>
                 <textarea id="newProdDesc" class="form-input" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="newProdImageFile">Product Image File Upload</label>
+                <input type="file" id="newProdImageFile" class="form-input" accept="image/*" />
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Select an image file to upload to /uploads. If blank, default image will be used.</div>
               </div>
 
               <h4 style="margin: 16px 0 10px;">First Variant Attributes</h4>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div class="form-group">
-                  <label class="form-label">Attribute Name</label>
+                  <label class="form-label" for="newAttrKey">Attribute Name</label>
                   <input type="text" id="newAttrKey" class="form-input" placeholder="Weight / Flavour" value="Weight" />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Attribute Value</label>
+                  <label class="form-label" for="newAttrVal">Attribute Value</label>
                   <input type="text" id="newAttrVal" class="form-input" placeholder="500g" value="500g" />
                 </div>
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div class="form-group">
-                  <label class="form-label">Price (₹)</label>
+                  <label class="form-label" for="newVarPrice">Price (₹) *</label>
                   <input type="number" id="newVarPrice" class="form-input" value="1299" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Stock Units</label>
+                  <label class="form-label" for="newVarStock">Stock Units *</label>
                   <input type="number" id="newVarStock" class="form-input" value="50" required />
                 </div>
               </div>
               <div class="form-group">
-                <label class="form-label">SKU</label>
+                <label class="form-label" for="newVarSku">SKU</label>
                 <input type="text" id="newVarSku" class="form-input" placeholder="BCAA-500-LMN" />
               </div>
 
@@ -174,7 +180,12 @@
       <!-- Tab 3: Orders Management -->
       <div class="admin-view" id="viewOrders">
         <div class="glass-panel" style="padding: 24px; overflow-x: auto;">
-          <h3 style="margin-bottom: 16px;">All Customer Orders</h3>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3>All Customer Orders</h3>
+            <button type="button" id="btnExportCsv" class="btn btn-cyan" style="padding: 8px 16px; font-size: 0.85rem;">
+              📥 Export Orders CSV
+            </button>
+          </div>
           <table class="cart-table">
             <thead>
               <tr>
@@ -217,22 +228,22 @@
             <h3 style="margin-bottom: 16px; color: var(--primary-neon);">Create Coupon</h3>
             <form id="addCouponForm">
               <div class="form-group">
-                <label class="form-label">Coupon Code</label>
+                <label class="form-label" for="couponCode">Coupon Code</label>
                 <input type="text" id="couponCode" class="form-input" placeholder="POWER15" style="text-transform: uppercase;" required />
               </div>
               <div class="form-group">
-                <label class="form-label">Discount Type</label>
-                <select id="couponType" class="sort-select">
+                <label class="form-label" for="couponType">Discount Type</label>
+                <select id="couponType" class="sort-select" style="width: 100%;">
                   <option value="percent">Percentage (%)</option>
                   <option value="fixed">Fixed Amount (₹)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label">Discount Value</label>
+                <label class="form-label" for="couponValue">Discount Value</label>
                 <input type="number" id="couponValue" class="form-input" placeholder="15" required />
               </div>
               <div class="form-group">
-                <label class="form-label">Min Order Value (₹)</label>
+                <label class="form-label" for="couponMinVal">Min Order Value (₹)</label>
                 <input type="number" id="couponMinVal" class="form-input" value="1000" />
               </div>
               <button type="submit" class="btn btn-primary" style="width: 100%;">Save Coupon</button>
@@ -241,8 +252,41 @@
         </div>
       </div>
 
+      <!-- Tab 5: Security & Password Change -->
+      <div class="admin-view" id="viewSecurity">
+        <div class="glass-panel" style="max-width: 480px; padding: 30px; margin: 0 auto;">
+          <h3 style="margin-bottom: 16px; color: var(--primary-neon);">Admin Account Security</h3>
+          <form id="changePasswordForm">
+            <div class="form-group">
+              <label class="form-label" for="currentPassword">Current Password *</label>
+              <input type="password" id="currentPassword" class="form-input" placeholder="Enter current password" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newPassword">New Password *</label>
+              <input type="password" id="newPassword" class="form-input" placeholder="Enter new password (min 6 chars)" minlength="6" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Confirm New Password *</label>
+              <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm new password" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Update Password</button>
+          </form>
+        </div>
+      </div>
+
     </div>
   </div>
+
+  <!-- Footer -->
+  <footer style="margin-top: 60px; padding: 40px 20px; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+    <div style="margin-bottom: 12px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+      <a href="/privacy-policy.html" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
+      <a href="/terms-and-conditions.html" style="color: var(--text-muted); text-decoration: none;">Terms & Conditions</a>
+      <a href="/return-refund-policy.html" style="color: var(--text-muted); text-decoration: none;">Return & Refund Policy</a>
+    </div>
+    <div class="fssai-display" style="margin-bottom: 8px;">FSSAI Lic No: 10020022001482</div>
+    <div>&copy; 2026 GymSuppli. All rights reserved.</div>
+  </footer>
 
   <script src="/js/main.js"></script>
   <script src="/js/admin.js"></script>
