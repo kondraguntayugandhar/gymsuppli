@@ -1,6 +1,6 @@
 const assert = require('assert');
 const http = require('http');
-const db = require('../db');
+const supabase = require('../lib/supabaseClient');
 
 const BASE_URL = 'http://localhost:3000';
 
@@ -33,7 +33,14 @@ function postJson(path, body) {
 async function runCancellationTests() {
   console.log('--- RUNNING GUEST ORDER CANCELLATION TESTS ---');
 
-  const variant = db.prepare('SELECT id, stock FROM variants LIMIT 1').get();
+  if (!process.env.SUPABASE_URL || process.env.SUPABASE_URL.includes('placeholder')) {
+    console.log('⚠️ SUPABASE_URL not configured. Skipping active DB tests.');
+    return;
+  }
+
+  const { data: variants } = await supabase.from('variants').select('id, stock').limit(1);
+  const variant = variants && variants.length > 0 ? variants[0] : null;
+  assert.ok(variant, 'A variant must exist in DB for cancellation test');
   const initialStock = variant.stock;
 
   // Step 1: Create Order
@@ -51,8 +58,8 @@ async function runCancellationTests() {
   assert.strictEqual(createRes.status, 200, 'Order creation should succeed');
   const orderUid = createRes.body.order.order_uid;
 
-  const stockAfterOrder = db.prepare('SELECT stock FROM variants WHERE id = ?').get(variant.id).stock;
-  assert.strictEqual(stockAfterOrder, initialStock - 2, 'Stock should be reduced by 2');
+  const { data: varAfterOrder } = await supabase.from('variants').select('stock').eq('id', variant.id).single();
+  assert.strictEqual(varAfterOrder.stock, initialStock - 2, 'Stock should be reduced by 2');
 
   // Step 2: Cancel Order
   const cancelRes = await postJson('/api/orders/cancel', {
@@ -63,11 +70,11 @@ async function runCancellationTests() {
   assert.strictEqual(cancelRes.status, 200, 'Cancellation should succeed');
   assert.strictEqual(cancelRes.body.success, true);
 
-  const cancelledOrder = db.prepare('SELECT status FROM orders WHERE order_uid = ?').get(orderUid);
+  const { data: cancelledOrder } = await supabase.from('orders').select('status').eq('order_uid', orderUid).single();
   assert.strictEqual(cancelledOrder.status, 'Cancelled', 'Order status should be updated to Cancelled');
 
-  const stockAfterCancel = db.prepare('SELECT stock FROM variants WHERE id = ?').get(variant.id).stock;
-  assert.strictEqual(stockAfterCancel, initialStock, 'Stock should be restored to initial level');
+  const { data: varAfterCancel } = await supabase.from('variants').select('stock').eq('id', variant.id).single();
+  assert.strictEqual(varAfterCancel.stock, initialStock, 'Stock should be restored to initial level');
 
   console.log('✔ Guest order cancellation test passed! Stock restored and status updated.\n');
 }

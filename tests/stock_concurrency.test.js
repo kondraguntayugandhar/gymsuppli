@@ -1,6 +1,6 @@
 const assert = require('assert');
 const http = require('http');
-const db = require('../db');
+const supabase = require('../lib/supabaseClient');
 
 const BASE_URL = 'http://localhost:3000';
 
@@ -33,16 +33,21 @@ function postJson(path, body) {
 async function runStockConcurrencyTests() {
   console.log('--- RUNNING STOCK CONCURRENCY RACE CONDITION TESTS ---');
 
+  if (!process.env.SUPABASE_URL || process.env.SUPABASE_URL.includes('placeholder')) {
+    console.log('⚠️ SUPABASE_URL not configured. Skipping active DB tests.');
+    return;
+  }
+
   // Set up a test variant with stock = 1
-  const testVariant = db.prepare('SELECT id FROM variants LIMIT 1').get();
-  assert.ok(testVariant, 'A variant must exist in DB for concurrency test');
-  const variantId = testVariant.id;
+  const { data: variants } = await supabase.from('variants').select('id').limit(1);
+  assert.ok(variants && variants.length > 0, 'A variant must exist in DB for concurrency test');
+  const variantId = variants[0].id;
 
   // Set stock to exactly 1
-  db.prepare('UPDATE variants SET stock = 1 WHERE id = ?').run(variantId);
+  await supabase.from('variants').update({ stock: 1 }).eq('id', variantId);
 
-  const initialStock = db.prepare('SELECT stock FROM variants WHERE id = ?').get(variantId).stock;
-  assert.strictEqual(initialStock, 1, 'Initial stock should be set to 1');
+  const { data: initialVar } = await supabase.from('variants').select('stock').eq('id', variantId).single();
+  assert.strictEqual(initialVar.stock, 1, 'Initial stock should be set to 1');
 
   const orderPayload = {
     name: 'Concurrent Tester',
@@ -71,13 +76,13 @@ async function runStockConcurrencyTests() {
   assert.strictEqual(successfulOrders.length, 1, 'EXACTLY 1 order must succeed when stock is 1');
   assert.strictEqual(failedOrders.length, 9, 'EXACTLY 9 orders must fail with stock error');
 
-  const finalStock = db.prepare('SELECT stock FROM variants WHERE id = ?').get(variantId).stock;
-  assert.strictEqual(finalStock, 0, 'Final stock in DB must be exactly 0 (never negative)');
+  const { data: finalVar } = await supabase.from('variants').select('stock').eq('id', variantId).single();
+  assert.strictEqual(finalVar.stock, 0, 'Final stock in DB must be exactly 0 (never negative)');
 
   console.log('✔ Stock race condition prevention test passed! No overselling occurred under high concurrency.\n');
 
-  // Restore stock to healthy level
-  db.prepare('UPDATE variants SET stock = 50 WHERE id = ?').run(variantId);
+  // Restore stock
+  await supabase.from('variants').update({ stock: 50 }).eq('id', variantId);
 }
 
 if (require.main === module) {
