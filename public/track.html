@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order Status — GymSuppli</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="brand-logo"><span>GYM</span>SUPPLI</a>
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/category.html" class="nav-link">Shop Catalog</a></li>
+      <li><a href="/track.html" class="nav-link active">Track Order</a></li>
+      <li><a href="/contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/cart.html" class="icon-btn" title="View Cart">
+        🛒
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="/admin.html" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">Admin Portal</a>
+    </div>
+  </nav>
+
+  <div class="container" style="padding: 60px 20px; max-width: 800px;">
+    <h1 style="font-size: 2.2rem; margin-bottom: 30px; text-align: center;">Live Order Tracking</h1>
+
+    <!-- Input Form -->
+    <div class="glass-panel" style="padding: 30px; margin-bottom: 40px;">
+      <form id="trackForm" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px; align-items: flex-end;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Order ID *</label>
+          <input type="text" id="trackUid" class="form-input" placeholder="e.g. GS-548192" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Email Address *</label>
+          <input type="email" id="trackEmail" class="form-input" placeholder="your@email.com" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="height: 46px;">Track Order</button>
+      </form>
+    </div>
+
+    <!-- Tracking Result Box -->
+    <div id="trackResult" class="glass-panel" style="padding: 34px; display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div>
+          <h2 style="font-size: 1.5rem;">Order #<span id="orderUidSpan">GS-000000</span></h2>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Status: <span id="orderStatusSpan" style="color: var(--primary-neon); font-weight: 700;">Placed</span></div>
+        </div>
+        <span class="product-badge" style="position: static; font-size: 0.85rem;">Express Dispatch</span>
+      </div>
+
+      <!-- Progress Bar Tracker -->
+      <div style="position: relative; margin: 40px 0;">
+        <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px; position: relative;">
+          <div id="progressBar" style="height: 100%; width: 25%; background: linear-gradient(90deg, var(--primary-neon), var(--cyan-accent)); border-radius: 4px; transition: width 0.5s ease;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 14px; font-size: 0.85rem;">
+          <div id="stepPlaced" style="text-align: center;">📦 Placed</div>
+          <div id="stepPacked" style="text-align: center;">⚙️ Packed</div>
+          <div id="stepShipped" style="text-align: center;">🚚 Shipped</div>
+          <div id="stepDelivered" style="text-align: center;">✅ Delivered</div>
+        </div>
+      </div>
+
+      <hr style="border-color: var(--border-color); margin: 30px 0;" />
+
+      <h3>Order Contents</h3>
+      <div id="trackItems">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/track.js"></script>
+</body>
+</html>

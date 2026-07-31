@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart — GymSuppli</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="brand-logo"><span>GYM</span>SUPPLI</a>
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/category.html" class="nav-link">Shop Catalog</a></li>
+      <li><a href="/track.html" class="nav-link">Track Order</a></li>
+      <li><a href="/contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/cart.html" class="icon-btn" title="View Cart">
+        🛒
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="/admin.html" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">Admin Portal</a>
+    </div>
+  </nav>
+
+  <div class="container" style="padding: 40px 20px;">
+    <h1 style="font-size: 2.2rem; margin-bottom: 30px;">Your Shopping Cart</h1>
+
+    <!-- Empty Cart State -->
+    <div id="emptyCartState" class="glass-panel" style="text-align: center; padding: 60px 20px; display: none;">
+      <h2 style="margin-bottom: 12px; color: var(--text-muted);">Your cart is currently empty</h2>
+      <p style="margin-bottom: 24px; color: var(--text-muted);">Discover our high-potency supplement formulas and power up your fitness journey.</p>
+      <a href="/category.html" class="btn btn-primary">Continue Shopping →</a>
+    </div>
+
+    <!-- Active Cart Content -->
+    <div id="cartContentArea">
+      <div class="glass-panel" style="padding: 24px; margin-bottom: 30px; overflow-x: auto;">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product Variant</th>
+              <th>Unit Price</th>
+              <th>Quantity</th>
+              <th>Subtotal</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cartTableBody">
+            <!-- Items rendered via cart.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 400px; gap: 30px;">
+        <!-- Coupon Form -->
+        <div class="glass-panel" style="padding: 24px; height: fit-content;">
+          <h3 style="margin-bottom: 12px;">Have a Coupon Code?</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Use code <strong>FIT10</strong> for 10% off or <strong>FLAT200</strong> for ₹200 discount.</p>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" id="couponInput" class="form-input" placeholder="Enter coupon code (e.g. FIT10)" style="text-transform: uppercase;" />
+            <button class="btn btn-secondary" id="btnApplyCoupon">Apply</button>
+          </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="glass-panel cart-summary">
+          <h3 style="margin-bottom: 20px;">Order Summary</h3>
+          <div class="summary-row">
+            <span style="color: var(--text-muted);">Subtotal</span>
+            <span id="cartSubtotal" style="font-weight: 600;">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span style="color: var(--text-muted);">Discount</span>
+            <span id="cartDiscount" style="color: var(--primary-neon); font-weight: 600;">-₹0</span>
+          </div>
+          <div class="summary-row">
+            <span style="color: var(--text-muted);">Express Shipping</span>
+            <span style="color: var(--primary-neon); font-weight: 600;">FREE</span>
+          </div>
+          <hr style="border-color: var(--border-color); margin: 16px 0;" />
+          <div class="summary-row" style="font-size: 1.3rem; font-weight: 800;">
+            <span>Total</span>
+            <span id="cartTotal" style="color: var(--primary-neon);">₹0</span>
+          </div>
+          <a href="/checkout.html" class="btn btn-primary" style="width: 100%; margin-top: 24px;">Proceed to Checkout →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

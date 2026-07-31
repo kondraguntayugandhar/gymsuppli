@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Supplement Catalog — GymSuppli</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="brand-logo"><span>GYM</span>SUPPLI</a>
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/category.html" class="nav-link active">Shop Catalog</a></li>
+      <li><a href="/track.html" class="nav-link">Track Order</a></li>
+      <li><a href="/contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/cart.html" class="icon-btn" title="View Cart">
+        🛒
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="/admin.html" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">Admin Portal</a>
+    </div>
+  </nav>
+
+  <div class="container shop-layout">
+    <!-- Filter Sidebar -->
+    <aside class="glass-panel filter-sidebar">
+      <h3 style="margin-bottom: 20px; font-size: 1.2rem;">Filters & Sorting</h3>
+
+      <div class="filter-group">
+        <label class="filter-title">Sort By</label>
+        <select id="sortSelect" class="sort-select">
+          <option value="">Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-title">Max Price (<span id="priceVal">₹6,000</span>)</label>
+        <input type="range" id="priceRange" min="500" max="6000" step="250" value="6000" style="width: 100%; accent-color: var(--primary-neon);" />
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-title">Weight / Size</label>
+        <label class="filter-option"><input type="checkbox" class="weight-check" value="250g" /> 250g Tub</label>
+        <label class="filter-option"><input type="checkbox" class="weight-check" value="500g" /> 500g Tub</label>
+        <label class="filter-option"><input type="checkbox" class="weight-check" value="1kg (2.2 lbs)" /> 1kg Tub</label>
+        <label class="filter-option"><input type="checkbox" class="weight-check" value="2kg (4.4 lbs)" /> 2kg Tub</label>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-title">Flavour</label>
+        <label class="filter-option"><input type="checkbox" class="flavour-check" value="Unflavoured" /> Unflavoured</label>
+        <label class="filter-option"><input type="checkbox" class="flavour-check" value="Juicy Watermelon" /> Watermelon</label>
+        <label class="filter-option"><input type="checkbox" class="flavour-check" value="Tropical Mango" /> Mango</label>
+        <label class="filter-option"><input type="checkbox" class="flavour-check" value="Dutch Chocolate" /> Dutch Chocolate</label>
+        <label class="filter-option"><input type="checkbox" class="flavour-check" value="French Vanilla" /> French Vanilla</label>
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <main>
+      <h2 style="margin-bottom: 24px; font-size: 1.8rem;">All Products</h2>
+      <div class="products-grid" id="shopGrid">
+        <!-- Products loaded live via JS -->
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/category.js"></script>
+</body>
+</html>

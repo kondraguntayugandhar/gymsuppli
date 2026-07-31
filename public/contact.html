@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Support — GymSuppli</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="brand-logo"><span>GYM</span>SUPPLI</a>
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li><a href="/category.html" class="nav-link">Shop Catalog</a></li>
+      <li><a href="/track.html" class="nav-link">Track Order</a></li>
+      <li><a href="/contact.html" class="nav-link active">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/cart.html" class="icon-btn" title="View Cart">
+        🛒
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="/admin.html" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">Admin Portal</a>
+    </div>
+  </nav>
+
+  <div class="container" style="padding: 60px 20px; max-width: 650px;">
+    <div class="glass-panel" style="padding: 40px;">
+      <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Contact Customer Support</h1>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">Have questions regarding products, order delivery, or dosage? Send us a message below.</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label class="form-label">Your Name *</label>
+          <input type="text" id="contactName" class="form-input" placeholder="Rahul Sharma" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Your Email *</label>
+          <input type="email" id="contactEmail" class="form-input" placeholder="rahul@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message / Inquiry *</label>
+          <textarea id="contactMessage" class="form-input" rows="5" placeholder="How can our support team help you today?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 12px;">
+          ✉️ Send Support Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/contact.js"></script>
+</body>
+</html>
