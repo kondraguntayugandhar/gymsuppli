@@ -42,7 +42,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Create uploads directory if not existing
 const uploadsDir = path.join(__dirname, 'public', 'uploads');
 if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+  try {
+    fs.mkdirSync('./public/uploads', { recursive: true });
+  } catch (err) {
+    console.log('Skipping uploads folder creation (expected on Vercel)');
+  }
 }
 
 // Multer Storage for Admin Uploads
