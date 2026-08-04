@@ -210,8 +210,8 @@ export default function HomePage() {
                     <span className="text-[10px] text-slate-500 line-through ml-1">₹{variant.basePrice}</span>
                   )}
                 </div>
-                <span className="px-3 py-1.5 rounded-xl bg-slate-800 group-hover:bg-emerald-500 group-hover:text-slate-950 text-white font-bold text-[11px] transition-all flex items-center gap-1">
-                  Select <ArrowRight className="w-3 h-3" />
+                <span className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition-all flex items-center gap-1 shadow-md">
+                  Select <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </Link>
