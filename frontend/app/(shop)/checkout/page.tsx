@@ -49,6 +49,34 @@ export default function CheckoutPage() {
     setTimeout(() => {
       const orderId = `GS-${Math.floor(100000 + Math.random() * 900000)}`;
       setPlacedOrderNumber(orderId);
+
+      // Save order into localStorage for live Order History tracking
+      const newOrderRecord = {
+        id: orderId,
+        date: new Date().toISOString().split('T')[0],
+        status: 'PROCESSING',
+        paymentStatus: paymentMethod === 'COD' ? 'PENDING' : 'PAID',
+        paymentMethod: paymentMethod,
+        total: Math.round(total),
+        items: cart.map((i) => ({
+          productId: i.productId,
+          productSlug: i.productSlug,
+          name: i.productName,
+          variant: i.variantLabel,
+          weight: i.weight,
+          flavour: i.flavour,
+          qty: i.quantity,
+          price: Math.round(i.discountPrice ?? i.price),
+        })),
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('gymsuppli_user_orders') || '[]');
+        localStorage.setItem('gymsuppli_user_orders', JSON.stringify([newOrderRecord, ...existing]));
+      } catch (err) {
+        console.error('Failed to save order history', err);
+      }
+
       setIsSubmitting(false);
       setIsOrderComplete(true);
       clearCart();
