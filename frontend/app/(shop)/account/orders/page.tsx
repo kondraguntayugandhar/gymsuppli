@@ -84,6 +84,8 @@ export default function AccountOrdersPage() {
   const [selectedOrderForInvoice, setSelectedOrderForInvoice] = useState<OrderRecord | null>(null);
   const [selectedItemForReturn, setSelectedItemForReturn] = useState<{ orderId: string; item: OrderItem } | null>(null);
   const [selectedOrderForCancel, setSelectedOrderForCancel] = useState<OrderRecord | null>(null);
+  const [cancelReason, setCancelReason] = useState<string>('Ordered by mistake / Duplicate order');
+  const [customCancelNote, setCustomCancelNote] = useState<string>('');
   const [selectedOrderForAddressChange, setSelectedOrderForAddressChange] = useState<OrderRecord | null>(null);
   const [selectedOrderForRetryPayment, setSelectedOrderForRetryPayment] = useState<OrderRecord | null>(null);
 
@@ -108,7 +110,7 @@ export default function AccountOrdersPage() {
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 4000);
+    setTimeout(() => setToastMessage(null), 5000);
   };
 
   // 1. Buy It Again Handler
@@ -130,14 +132,18 @@ export default function AccountOrdersPage() {
     setVariantPickerProduct(null);
   };
 
-  // 2. Cancel Order Handler
+  // 2. Cancel Order with Reason Handler
   const handleConfirmCancelOrder = () => {
     if (!selectedOrderForCancel) return;
+    const finalReason = cancelReason === 'Other reason' && customCancelNote ? customCancelNote : cancelReason;
+    
     setOrders((prev) =>
       prev.map((o) => (o.id === selectedOrderForCancel.id ? { ...o, status: 'CANCELLED' } : o))
     );
-    showToast(`Order ${selectedOrderForCancel.id} has been cancelled successfully.`);
+    showToast(`Order ${selectedOrderForCancel.id} cancelled successfully (${finalReason}). Instant refund of ₹${selectedOrderForCancel.total.toLocaleString()} initiated.`);
     setSelectedOrderForCancel(null);
+    setCancelReason('Ordered by mistake / Duplicate order');
+    setCustomCancelNote('');
   };
 
   // 3. Return / Replace Handler
@@ -157,13 +163,22 @@ export default function AccountOrdersPage() {
     setSelectedOrderForRetryPayment(null);
   };
 
+  const cancelReasonsList = [
+    'Ordered by mistake / Duplicate order',
+    'Found a better price elsewhere',
+    'Delivery date is too long',
+    'Incorrect shipping address entered',
+    'Want to change flavour / size variant',
+    'Other reason',
+  ];
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 font-sans">
       
       {/* Toast Notification Banner */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-500 text-slate-950 px-5 py-3 rounded-2xl font-black text-xs shadow-2xl flex items-center gap-2 animate-bounce">
-          <CheckCircle2 className="w-5 h-5" /> {toastMessage}
+        <div className="fixed bottom-6 right-6 z-50 bg-emerald-500 text-slate-950 px-5 py-3 rounded-2xl font-black text-xs shadow-2xl flex items-center gap-2 animate-bounce max-w-md">
+          <CheckCircle2 className="w-5 h-5 flex-shrink-0" /> <span>{toastMessage}</span>
         </div>
       )}
 
@@ -540,31 +555,74 @@ export default function AccountOrdersPage() {
         </div>
       )}
 
-      {/* MODAL 5: CANCEL ORDER CONFIRMATION */}
+      {/* MODAL 5: CANCEL ORDER WITH REASON SELECTION */}
       {selectedOrderForCancel && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-md w-full space-y-6 relative animate-in fade-in zoom-in-95 text-center">
-            <div className="w-14 h-14 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center justify-center mx-auto">
-              <XCircle className="w-8 h-8" />
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-md w-full space-y-6 relative animate-in fade-in zoom-in-95 text-left">
+            <button onClick={() => setSelectedOrderForCancel(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center justify-center flex-shrink-0">
+                <XCircle className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-base font-black text-white">Cancel Order {selectedOrderForCancel.id}</h3>
+                <p className="text-xs text-slate-400">Refund of ₹{selectedOrderForCancel.total.toLocaleString()} will be issued.</p>
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <h3 className="text-lg font-black text-white">Cancel Order {selectedOrderForCancel.id}?</h3>
-              <p className="text-xs text-slate-400">
-                Are you sure you want to cancel this order? Instant refund of <strong className="text-white">₹{selectedOrderForCancel.total.toLocaleString()}</strong> will be credited to your original payment method within 24 hours.
-              </p>
+            <div className="space-y-3">
+              <label className="block text-xs font-bold text-white">Please select a reason for cancellation *</label>
+              
+              <div className="space-y-2 text-xs">
+                {cancelReasonsList.map((reason) => (
+                  <div
+                    key={reason}
+                    onClick={() => setCancelReason(reason)}
+                    className={`p-3 rounded-2xl border cursor-pointer transition-all flex items-center gap-3 ${
+                      cancelReason === reason
+                        ? 'bg-rose-500/10 border-rose-500 text-white font-bold'
+                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="cancelReason"
+                      checked={cancelReason === reason}
+                      onChange={() => setCancelReason(reason)}
+                      className="accent-rose-500"
+                    />
+                    <span>{reason}</span>
+                  </div>
+                ))}
+              </div>
+
+              {cancelReason === 'Other reason' && (
+                <div className="pt-1">
+                  <label className="block text-[11px] font-bold text-slate-400 mb-1">Specify Your Reason *</label>
+                  <input
+                    type="text"
+                    value={customCancelNote}
+                    onChange={(e) => setCustomCancelNote(e.target.value)}
+                    placeholder="Provide additional details..."
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"
+                  />
+                </div>
+              )}
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3 pt-2">
               <button
                 onClick={handleConfirmCancelOrder}
-                className="flex-1 py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-xs"
+                className="flex-1 py-3.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-xs uppercase shadow-lg shadow-rose-500/20"
               >
-                Yes, Cancel Order
+                Confirm Cancellation
               </button>
               <button
                 onClick={() => setSelectedOrderForCancel(null)}
-                className="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs"
+                className="flex-1 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs"
               >
                 Keep Order
               </button>
