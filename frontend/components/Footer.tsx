@@ -31,7 +31,7 @@ export default function Footer() {
             </div>
             <div>
               <h4 className="text-sm font-bold text-white">Free Express Delivery</h4>
-              <p className="text-xs text-slate-400">On all orders above $50</p>
+              <p className="text-xs text-slate-400">On all orders above ₹999</p>
             </div>
           </div>
 
