@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('--- SEEDING BACKEND DATABASE ---');
+  console.log('--- SEEDING BACKEND DATABASE WITH COMPLETE USER & ORDER DETAILS ---');
 
   // Clear existing records
   await prisma.review.deleteMany();
@@ -25,7 +25,7 @@ async function main() {
       name: 'Creatine',
       slug: 'creatine',
       description: '100% Pure Micronized Creatine Monohydrate for strength, explosive power, and muscle recovery.',
-      image: 'https://images.unsplash.com/photo-1593095940071-0226332f3586?auto=format&fit=crop&w=800&q=80',
+      image: '/images/creatine.jpg',
     },
   });
 
@@ -34,7 +34,7 @@ async function main() {
       name: 'Fish Oil & Omega-3',
       slug: 'fish-oil',
       description: 'High-potency EPA & DHA essential fatty acids for joint health, cardiovascular wellness, and cognitive focus.',
-      image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
+      image: '/images/fish_oil.jpg',
     },
   });
 
@@ -43,7 +43,7 @@ async function main() {
       name: 'Whey Protein',
       slug: 'whey-protein',
       description: 'Ultra-filtered whey isolate & concentrate for fast muscle synthesis and lean muscle mass growth.',
-      image: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=800&q=80',
+      image: '/images/whey_isolate.jpg',
     },
   });
 
@@ -52,49 +52,48 @@ async function main() {
       name: 'Pre-Workout',
       slug: 'pre-workout',
       description: 'High-energy formulas with L-Citrulline, Beta-Alanine, and Caffeine for razor-sharp focus and intense pumps.',
-      image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80',
+      image: '/images/preworkout_apple.jpg',
     },
   });
 
   // 2. Create Products with Variants & Images
-  // Product 1: Creatine
   const prodCreatine = await prisma.product.create({
     data: {
       name: 'Pure Micronized Creatine Monohydrate',
       slug: 'pure-micronized-creatine-monohydrate',
       tagline: 'Ultra-Pure 200 Mesh Powder for Maximum Strength & Explosive Power',
-      description: 'Our Pure Micronized Creatine Monohydrate is HPLC-tested, ultra-fine 200 mesh powder designed for fast absorption without stomach bloating. Creatine saturates muscle phosphocreatine stores to accelerate ATP synthesis during heavy lifting.',
+      description: 'Our Pure Micronized Creatine Monohydrate is HPLC-tested, ultra-fine 200 mesh powder designed for fast absorption without stomach bloating.',
       ingredients: JSON.stringify([
         '100% Pure Micronized Creatine Monohydrate (Creapure® Grade)',
         'Natural & Artificial Flavours',
         'Sucralose',
       ]),
       categoryId: catCreatine.id,
-      basePrice: 29.99,
-      discountPrice: 24.99,
+      basePrice: 1499,
+      discountPrice: 1199,
       rating: 4.9,
       reviewCount: 342,
       badge: 'Best Seller',
       status: 'ACTIVE',
       images: {
         create: [
-          { url: 'https://images.unsplash.com/photo-1593095940071-0226332f3586?auto=format&fit=crop&w=800&q=80', alt: 'Creatine Tub', sortOrder: 1 },
-          { url: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=800&q=80', alt: 'Scoop', sortOrder: 2 },
+          { url: '/images/creatine.jpg', alt: 'Creatine Tub', sortOrder: 1 },
+          { url: '/images/creatine_fruit_punch.jpg', alt: 'Fruit Punch', sortOrder: 2 },
+          { url: '/images/creatine_blue_rasp.jpg', alt: 'Blue Raspberry', sortOrder: 3 },
         ],
       },
       variants: {
         create: [
-          { weight: '250g (50 Servings)', flavour: 'Unflavoured', sku: 'CRM-250-UNF', price: 24.99, discountPrice: 19.99, stock: 45 },
-          { weight: '250g (50 Servings)', flavour: 'Fruit Punch', sku: 'CRM-250-FP', price: 26.99, discountPrice: 21.99, stock: 30 },
-          { weight: '250g (50 Servings)', flavour: 'Blue Raspberry', sku: 'CRM-250-BR', price: 26.99, discountPrice: 21.99, stock: 20 },
-          { weight: '500g (100 Servings)', flavour: 'Unflavoured', sku: 'CRM-500-UNF', price: 39.99, discountPrice: 34.99, stock: 60 },
-          { weight: '1kg (200 Servings)', flavour: 'Unflavoured', sku: 'CRM-1000-UNF', price: 69.99, discountPrice: 59.99, stock: 50 },
+          { weight: '250g (50 Servings)', flavour: 'Unflavoured', sku: 'CRM-250-UNF', price: 1499, discountPrice: 1199, stock: 45 },
+          { weight: '250g (50 Servings)', flavour: 'Fruit Punch', sku: 'CRM-250-FP', price: 1599, discountPrice: 1299, stock: 30 },
+          { weight: '250g (50 Servings)', flavour: 'Blue Raspberry', sku: 'CRM-250-BR', price: 1599, discountPrice: 1299, stock: 20 },
+          { weight: '500g (100 Servings)', flavour: 'Unflavoured', sku: 'CRM-500-UNF', price: 2499, discountPrice: 1999, stock: 60 },
+          { weight: '1kg (200 Servings)', flavour: 'Unflavoured', sku: 'CRM-1000-UNF', price: 4499, discountPrice: 3799, stock: 50 },
         ],
       },
     },
   });
 
-  // Product 2: Fish Oil
   const prodFishOil = await prisma.product.create({
     data: {
       name: 'Triple Strength Omega-3 Fish Oil',
@@ -105,35 +104,32 @@ async function main() {
         'Molecularly Distilled Wild Fish Oil Concentrate',
         'Softgel Capsule (Gelatin, Glycerin, Purified Water)',
         'Natural Lemon Oil',
-        'Mixed Tocopherols',
       ]),
       categoryId: catFishOil.id,
-      basePrice: 34.99,
-      discountPrice: 28.99,
+      basePrice: 1499,
+      discountPrice: 1199,
       rating: 4.8,
       reviewCount: 215,
       badge: 'Top Rated',
       status: 'ACTIVE',
       images: {
         create: [
-          { url: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80', alt: 'Fish Oil Softgels', sortOrder: 1 },
+          { url: '/images/fish_oil.jpg', alt: 'Fish Oil Softgels', sortOrder: 1 },
         ],
       },
       variants: {
         create: [
-          { weight: '60 Softgels (30 Days)', flavour: 'Natural Lemon', sku: 'FSH-60-LEM', price: 28.99, discountPrice: 24.99, stock: 80 },
-          { weight: '120 Softgels (60 Days)', flavour: 'Natural Lemon', sku: 'FSH-120-LEM', price: 49.99, discountPrice: 42.99, stock: 110 },
-          { weight: '240 Softgels (120 Days)', flavour: 'Natural Lemon', sku: 'FSH-240-LEM', price: 84.99, discountPrice: 72.99, stock: 35 },
+          { weight: '60 Softgels (30 Days)', flavour: 'Natural Lemon', sku: 'FSH-60-LEM', price: 1499, discountPrice: 1199, stock: 80 },
+          { weight: '120 Softgels (60 Days)', flavour: 'Natural Lemon', sku: 'FSH-120-LEM', price: 2699, discountPrice: 2199, stock: 110 },
         ],
       },
     },
   });
 
-  // Product 3: Whey Isolate
-  await prisma.product.create({
+  const prodWhey = await prisma.product.create({
     data: {
       name: 'Iso-Clean 100% Whey Isolate',
-      slug: 'iso-clean-100-whey-isolate',
+      slug: 'iso-clean-100-percent-whey-isolate',
       tagline: '27g Protein, 0g Sugar, Lactose-Free Hydrolyzed Whey Isolate',
       description: 'Iso-Clean delivers 27g of pure cross-flow microfiltered whey isolate per scoop with zero sugar and digestive enzymes (DigeZyme®).',
       ingredients: JSON.stringify([
@@ -143,22 +139,24 @@ async function main() {
         'DigeZyme® Multi-Enzyme Complex',
       ]),
       categoryId: catWhey.id,
-      basePrice: 64.99,
-      discountPrice: 54.99,
+      basePrice: 4299,
+      discountPrice: 3499,
       rating: 4.9,
       reviewCount: 489,
       badge: 'Best Seller',
       status: 'ACTIVE',
       images: {
         create: [
-          { url: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=800&q=80', alt: 'Whey Isolate Tub', sortOrder: 1 },
+          { url: '/images/whey_isolate.jpg', alt: 'Whey Isolate Tub', sortOrder: 1 },
+          { url: '/images/whey_chocolate.jpg', alt: 'Chocolate', sortOrder: 2 },
+          { url: '/images/whey_vanilla.jpg', alt: 'Vanilla', sortOrder: 3 },
         ],
       },
       variants: {
         create: [
-          { weight: '1kg / 2.2 lbs (32 Servings)', flavour: 'Rich Chocolate Fudge', sku: 'WISO-1K-CHOC', price: 54.99, discountPrice: 49.99, stock: 55 },
-          { weight: '1kg / 2.2 lbs (32 Servings)', flavour: 'Gourmet Vanilla Bean', sku: 'WISO-1K-VAN', price: 54.99, discountPrice: 49.99, stock: 40 },
-          { weight: '2.27kg / 5 lbs (73 Servings)', flavour: 'Rich Chocolate Fudge', sku: 'WISO-5L-CHOC', price: 99.99, discountPrice: 89.99, stock: 70 },
+          { weight: '1kg / 2.2 lbs (32 Servings)', flavour: 'Rich Chocolate Fudge', sku: 'WISO-1K-CHOC', price: 4299, discountPrice: 3499, stock: 55 },
+          { weight: '1kg / 2.2 lbs (32 Servings)', flavour: 'Gourmet Vanilla Bean', sku: 'WISO-1K-VAN', price: 4299, discountPrice: 3499, stock: 40 },
+          { weight: '2.27kg / 5 lbs (73 Servings)', flavour: 'Rich Chocolate Fudge', sku: 'WISO-5L-CHOC', price: 7999, discountPrice: 6999, stock: 70 },
         ],
       },
     },
@@ -167,33 +165,33 @@ async function main() {
   // 3. Create Coupons
   await prisma.coupon.createMany({
     data: [
-      { code: 'BUILD15', type: 'PERCENT', value: 15, minSpend: 40, usageLimit: 500 },
-      { code: 'CREATINE10', type: 'FIXED', value: 10, minSpend: 30, usageLimit: 200 },
-      { code: 'WELCOME20', type: 'PERCENT', value: 20, minSpend: 50, usageLimit: 1000 },
+      { code: 'BUILD15', type: 'PERCENT', value: 15, minSpend: 999, usageLimit: 500 },
+      { code: 'CREATINE10', type: 'FIXED', value: 100, minSpend: 999, usageLimit: 200 },
+      { code: 'WELCOME20', type: 'PERCENT', value: 20, minSpend: 1499, usageLimit: 1000 },
     ],
   });
 
-  // 4. Create Demo User
+  // 4. Create COMPLETE User Record: Rahul Sharma
   const hashedPassword = await bcrypt.hash('password123', 10);
-  const demoUser = await prisma.user.create({
+  const completeCustomer = await prisma.user.create({
     data: {
-      name: 'John Athlete',
-      email: 'john.athlete@example.com',
+      name: 'Rahul Sharma',
+      email: 'rahul.sharma@example.com',
       passwordHash: hashedPassword,
-      phone: '+1 (555) 234-5678',
+      phone: '+91 98765 43210',
       role: 'CUSTOMER',
       emailVerified: true,
       addresses: {
         create: [
           {
-            fullName: 'John Athlete',
-            phone: '+1 (555) 234-5678',
-            line1: '742 Evergreen Terrace',
-            line2: 'Suite 4B',
-            city: 'Springfield',
-            state: 'IL',
-            country: 'USA',
-            postalCode: '62701',
+            fullName: 'Rahul Sharma',
+            phone: '+91 98765 43210',
+            line1: 'Flat 402, Highrise Heights, Bandra West',
+            line2: 'Near Linking Road',
+            city: 'Mumbai',
+            state: 'Maharashtra',
+            country: 'India',
+            postalCode: '400050',
             isDefault: true,
           },
         ],
@@ -201,32 +199,96 @@ async function main() {
     },
   });
 
-  // 5. Create Reviews
+  // Create Orders for Rahul Sharma
+  const order1 = await prisma.order.create({
+    data: {
+      orderNumber: 'GS-894120',
+      userId: completeCustomer.id,
+      customerName: completeCustomer.name,
+      customerEmail: completeCustomer.email,
+      customerPhone: completeCustomer.phone!,
+      shippingLine1: 'Flat 402, Highrise Heights, Bandra West',
+      shippingCity: 'Mumbai',
+      shippingState: 'Maharashtra',
+      shippingPostalCode: '400050',
+      shippingCountry: 'India',
+      status: 'DELIVERED',
+      paymentStatus: 'PAID',
+      paymentMethod: 'Razorpay UPI',
+      subtotal: 3198,
+      taxAmount: 160,
+      shippingFee: 0,
+      discountAmount: 0,
+      totalAmount: 3198,
+      items: {
+        create: [
+          {
+            productId: prodCreatine.id,
+            productName: prodCreatine.name,
+            variantLabel: '500g / Unflavoured',
+            price: 1999,
+            quantity: 1,
+          },
+          {
+            productId: prodFishOil.id,
+            productName: prodFishOil.name,
+            variantLabel: '60 Softgels',
+            price: 1199,
+            quantity: 1,
+          },
+        ],
+      },
+    },
+  });
+
+  const order2 = await prisma.order.create({
+    data: {
+      orderNumber: 'GS-731952',
+      userId: completeCustomer.id,
+      customerName: completeCustomer.name,
+      customerEmail: completeCustomer.email,
+      customerPhone: completeCustomer.phone!,
+      shippingLine1: 'Flat 402, Highrise Heights, Bandra West',
+      shippingCity: 'Mumbai',
+      shippingState: 'Maharashtra',
+      shippingPostalCode: '400050',
+      shippingCountry: 'India',
+      status: 'SHIPPED',
+      paymentStatus: 'PAID',
+      paymentMethod: 'Razorpay Card',
+      subtotal: 3499,
+      taxAmount: 175,
+      shippingFee: 0,
+      discountAmount: 0,
+      totalAmount: 3499,
+      items: {
+        create: [
+          {
+            productId: prodWhey.id,
+            productName: prodWhey.name,
+            variantLabel: '1kg / Rich Chocolate Fudge',
+            price: 3499,
+            quantity: 1,
+          },
+        ],
+      },
+    },
+  });
+
+  // 5. Create Reviews by Rahul Sharma
   await prisma.review.create({
     data: {
       productId: prodCreatine.id,
-      userId: demoUser.id,
-      userName: 'Alex M.',
+      userId: completeCustomer.id,
+      userName: completeCustomer.name,
       rating: 5,
-      title: 'Best Creatine I have ever used. Period.',
-      comment: 'Dissolves instantly in water without any gritty texture. I noticed a visible pump and increased strength on my bench press within 10 days of loading!',
+      title: 'Best Creatine Monohydrate in India!',
+      comment: 'Dissolves instantly in water without any stomach bloating. Bench press increased by 5kg in just 2 weeks of loading!',
       verifiedPurchase: true,
     },
   });
 
-  await prisma.review.create({
-    data: {
-      productId: prodFishOil.id,
-      userId: demoUser.id,
-      userName: 'Sarah P.',
-      rating: 5,
-      title: 'Zero fishy burps, high EPA!',
-      comment: 'I take 2 softgels every morning with breakfast. Joint stiffness in my knees after heavy squat days is completely gone.',
-      verifiedPurchase: true,
-    },
-  });
-
-  console.log('✔ Backend Database seeded successfully!');
+  console.log('✔ Complete Customer User Record (Rahul Sharma) & Order History seeded successfully into SQLite Database!');
 }
 
 main()

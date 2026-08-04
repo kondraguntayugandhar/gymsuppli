@@ -24,21 +24,22 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         if (userRepository.count() == 0) {
-            System.out.println("🌱 Seeding Java Spring Boot Database with initial GymSuppli data...");
+            System.out.println("🌱 Seeding Java Spring Boot Database with complete user and order details...");
 
-            // Seed Users
+            // Seed COMPLETE Customer User Record: Rahul Sharma
             userRepository.save(User.builder()
                     .id("u-1")
-                    .name("John Athlete")
-                    .email("john.athlete@example.com")
-                    .passwordHash("password123")
+                    .name("Rahul Sharma")
+                    .email("rahul.sharma@example.com")
+                    .passwordHash("$2b$10$e.password123hash")
                     .role("CUSTOMER")
                     .phone("+91 98765 43210")
                     .createdAt(LocalDateTime.now())
                     .build());
 
+            // Seed Admin User
             userRepository.save(User.builder()
-                    .id("u-2")
+                    .id("u-admin")
                     .name("Yugandhar Admin")
                     .email("yugandhar@gymsuppli.com")
                     .passwordHash("GymSuppli@2026Secure")
@@ -87,15 +88,26 @@ public class DataSeeder implements CommandLineRunner {
                     .imageUrls(List.of("/images/creatine.jpg", "/images/creatine_blue_rasp.jpg"))
                     .build());
 
-            // Seed Orders
+            // Seed Orders for Rahul Sharma
             orderRepository.save(Order.builder()
-                    .id("GS-732113")
-                    .orderNumber("GS-732113")
-                    .customerName("John Athlete")
-                    .customerEmail("john.athlete@example.com")
-                    .total(3998.0)
+                    .id("GS-894120")
+                    .orderNumber("GS-894120")
+                    .customerName("Rahul Sharma")
+                    .customerEmail("rahul.sharma@example.com")
+                    .total(3198.0)
                     .paymentMethod("RAZORPAY")
-                    .status("PROCESSING")
+                    .status("DELIVERED")
+                    .createdAt(LocalDateTime.now())
+                    .build());
+
+            orderRepository.save(Order.builder()
+                    .id("GS-731952")
+                    .orderNumber("GS-731952")
+                    .customerName("Rahul Sharma")
+                    .customerEmail("rahul.sharma@example.com")
+                    .total(3499.0)
+                    .paymentMethod("RAZORPAY")
+                    .status("SHIPPED")
                     .createdAt(LocalDateTime.now())
                     .build());
 
