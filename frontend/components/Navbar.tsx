@@ -200,10 +200,10 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/login"
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition-all flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
                 >
-                  <User className="w-4 h-4 text-emerald-400" />
-                  <span className="hidden sm:inline text-xs font-bold">Sign In</span>
+                  <User className="w-4 h-4 text-slate-950" />
+                  <span className="hidden sm:inline text-xs font-black">Sign In</span>
                 </Link>
               )}
             </div>
