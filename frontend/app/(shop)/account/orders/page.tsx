@@ -6,32 +6,32 @@ import { Package, Clock, CheckCircle2, Truck, AlertCircle, ArrowRight } from 'lu
 import { useAuth } from '@/context/AuthContext';
 
 export default function AccountOrdersPage() {
-  const { user, isAuthenticated } = useAuth();
+  const { user } = useAuth();
 
   const dummyOrders = [
     {
       id: 'GS-894120',
       date: '2026-03-02',
       status: 'DELIVERED',
-      total: 62.98,
+      total: 3198,
       items: [
-        { name: 'Pure Micronized Creatine Monohydrate', variant: '500g / Unflavoured', qty: 1, price: 34.99 },
-        { name: 'Triple Strength Omega-3 Fish Oil', variant: '60 Softgels', qty: 1, price: 24.99 },
+        { name: 'Pure Micronized Creatine Monohydrate', variant: '500g / Unflavoured', qty: 1, price: 1999 },
+        { name: 'Triple Strength Omega-3 Fish Oil', variant: '60 Softgels', qty: 1, price: 1199 },
       ],
     },
     {
       id: 'GS-731952',
       date: '2026-02-18',
       status: 'SHIPPED',
-      total: 49.99,
+      total: 3499,
       items: [
-        { name: 'Iso-Clean 100% Whey Isolate', variant: '1kg / Rich Chocolate Fudge', qty: 1, price: 49.99 },
+        { name: 'Iso-Clean 100% Whey Isolate', variant: '1kg / Rich Chocolate Fudge', qty: 1, price: 3499 },
       ],
     },
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 font-sans">
       
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-6">
         <div>
@@ -68,7 +68,7 @@ export default function AccountOrdersPage() {
               </div>
               <div>
                 <span className="text-slate-400">Total:</span>{' '}
-                <strong className="text-emerald-400 font-black">${order.total.toFixed(2)}</strong>
+                <strong className="text-emerald-400 font-black">₹{order.total.toLocaleString()}</strong>
               </div>
               <div>
                 {order.status === 'DELIVERED' ? (
@@ -90,7 +90,7 @@ export default function AccountOrdersPage() {
                     <p className="font-bold text-white">{item.name}</p>
                     <p className="text-[11px] text-slate-400">{item.variant} × {item.qty}</p>
                   </div>
-                  <span className="font-bold text-slate-300">${item.price.toFixed(2)}</span>
+                  <span className="font-bold text-slate-300">₹{item.price.toLocaleString()}</span>
                 </div>
               ))}
             </div>
