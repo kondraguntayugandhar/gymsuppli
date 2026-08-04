@@ -1,6 +1,7 @@
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 generator client {
@@ -33,7 +34,7 @@ model Address {
   line2       String?
   city        String
   state       String
-  country     String   @default("USA")
+  country     String   @default("India")
   postalCode  String
   isDefault   Boolean  @default(false)
 }
