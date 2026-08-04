@@ -15,6 +15,7 @@ import {
   Dumbbell,
   ChevronDown,
   UserCheck,
+  Sparkles,
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
@@ -45,12 +46,12 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Main Navbar Header */}
-      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-slate-950/85 border-b border-slate-800/80 transition-colors">
+      {/* Main Navbar Header Container */}
+      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-slate-950/90 border-b border-slate-800/80 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
+          {/* 1. Left: Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-300">
               <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
                 <Dumbbell className="w-5 h-5 text-emerald-400 group-hover:rotate-12 transition-transform" />
@@ -66,7 +67,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
+          {/* 2. Center: Primary Catalog Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -74,10 +75,10 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                     isActive
-                      ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                      ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 shadow-sm'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
                   }`}
                 >
                   {link.name}
@@ -86,7 +87,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Action Icons Right */}
+          {/* 3. Right: Action Controls (Search -> Theme -> Wishlist -> Cart -> Sign In / Profile) */}
           <div className="flex items-center gap-2 sm:gap-3">
             
             {/* Search Trigger */}
@@ -96,14 +97,15 @@ export default function Navbar() {
               className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all flex items-center gap-2"
             >
               <Search className="w-5 h-5 text-slate-400" />
-              <span className="hidden xl:inline text-xs text-slate-400 font-normal pr-2">Search supplements...</span>
+              <span className="hidden xl:inline text-xs text-slate-400 font-medium pr-1">Search...</span>
             </button>
 
             {/* Light / Dark Mode Toggle */}
             <button
               onClick={toggleTheme}
-              aria-label="Toggle theme"
+              aria-label="Toggle light or dark theme"
               className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all"
+              title="Toggle Theme"
             >
               {theme === 'dark' ? (
                 <Sun className="w-5 h-5 text-amber-400" />
@@ -117,10 +119,11 @@ export default function Navbar() {
               href="/wishlist"
               className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all relative"
               aria-label="Wishlist"
+              title="My Wishlist"
             >
               <Heart className="w-5 h-5" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-md animate-pulse">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white text-[11px] font-black rounded-full flex items-center justify-center shadow-md animate-pulse">
                   {wishlistCount}
                 </span>
               )}
@@ -129,19 +132,19 @@ export default function Navbar() {
             {/* Cart Trigger */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 hover:scale-105 transition-all relative flex items-center gap-2"
+              className="px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 hover:scale-105 transition-all relative flex items-center gap-2 shadow-sm"
               aria-label="Open Cart"
             >
-              <ShoppingBag className="w-5 h-5" />
-              <span className="hidden sm:inline font-bold text-xs">Cart</span>
+              <ShoppingBag className="w-4 h-4 text-emerald-400" />
+              <span className="hidden sm:inline font-black text-xs">Cart</span>
               {itemCount > 0 && (
-                <span className="w-5 h-5 bg-emerald-500 text-slate-950 text-[11px] font-extrabold rounded-full flex items-center justify-center shadow-md">
+                <span className="w-5 h-5 bg-emerald-500 text-slate-950 text-[11px] font-black rounded-full flex items-center justify-center shadow-md">
                   {itemCount}
                 </span>
               )}
             </button>
 
-            {/* Account / User Menu */}
+            {/* User Account / Sign In */}
             <div className="relative">
               {isAuthenticated ? (
                 <div className="relative">
@@ -149,7 +152,7 @@ export default function Navbar() {
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                     className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-800/70 border border-slate-800 transition-all"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-black text-xs flex items-center justify-center shadow-md">
                       {user?.name.charAt(0)}
                     </div>
                     <ChevronDown className="w-4 h-4 text-slate-400" />
@@ -197,15 +200,15 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/login"
-                  className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
                 >
-                  <User className="w-5 h-5 text-slate-400" />
-                  <span className="hidden sm:inline text-xs font-semibold">Sign In</span>
+                  <User className="w-4 h-4 text-emerald-400" />
+                  <span className="hidden sm:inline text-xs font-bold">Sign In</span>
                 </Link>
               )}
             </div>
 
-            {/* Mobile Hamburger Toggle */}
+            {/* Mobile Navigation Drawer Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70"
