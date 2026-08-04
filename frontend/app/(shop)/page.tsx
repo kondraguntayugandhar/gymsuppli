@@ -81,9 +81,9 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/category/all"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white font-bold text-sm transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900 hover:bg-emerald-500 text-white hover:text-slate-950 border border-slate-800 hover:border-emerald-500 font-black text-sm transition-all flex items-center justify-center gap-2 shadow-lg"
               >
-                Explore All Products
+                Explore All Products <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
