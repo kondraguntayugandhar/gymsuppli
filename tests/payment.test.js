@@ -57,7 +57,6 @@ async function runPaymentTests() {
       payment_status: 'Pending',
       razorpay_order_id: rzpOrderId,
       subtotal: 1000,
-      discount: 0,
       total: 1000
     })
     .select()

@@ -1,0 +1,58 @@
+import { Category } from '@/types';
+
+export const mockCategories: Category[] = [
+  {
+    id: 'cat-1',
+    name: 'Creatine',
+    slug: 'creatine',
+    description: '100% Pure Micronized Creatine Monohydrate for strength, explosive power, and muscle recovery.',
+    image: 'https://images.unsplash.com/photo-1593095940071-0226332f3586?auto=format&fit=crop&w=800&q=80',
+    productCount: 4,
+    featured: true,
+  },
+  {
+    id: 'cat-2',
+    name: 'Fish Oil & Omega-3',
+    slug: 'fish-oil',
+    description: 'High-potency EPA & DHA essential fatty acids for joint health, cardiovascular wellness, and cognitive focus.',
+    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
+    productCount: 3,
+    featured: true,
+  },
+  {
+    id: 'cat-3',
+    name: 'Whey Protein',
+    slug: 'whey-protein',
+    description: 'Ultra-filtered whey isolate & concentrate for fast muscle synthesis and lean muscle mass growth.',
+    image: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=800&q=80',
+    productCount: 6,
+    featured: true,
+  },
+  {
+    id: 'cat-4',
+    name: 'Pre-Workout',
+    slug: 'pre-workout',
+    description: 'High-energy formulas with L-Citrulline, Beta-Alanine, and Caffeine for razor-sharp focus and intense pumps.',
+    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80',
+    productCount: 5,
+    featured: true,
+  },
+  {
+    id: 'cat-5',
+    name: 'Electrolytes & Hydration',
+    slug: 'electrolytes',
+    description: 'Optimal mineral blend to replace lost hydration, eliminate muscle cramps, and sustain endurance.',
+    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+    productCount: 3,
+    featured: false,
+  },
+  {
+    id: 'cat-6',
+    name: 'Vitamins & Minerals',
+    slug: 'vitamins',
+    description: 'Essential daily micronutrients, Vitamin D3+K2, and ZMA for immunity and optimal performance.',
+    image: 'https://images.unsplash.com/photo-1550572017-edd951baa74c?auto=format&fit=crop&w=800&q=80',
+    productCount: 4,
+    featured: false,
+  },
+];
