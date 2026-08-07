@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+/* ============================================================================== */
+/* DESIGN TOKENS (LIGHT MODE SCOPED ONLY — DARK MODE UNTOUCHED) */
+/* ============================================================================== */
+
+:root, html.light {
+  --color-bg: #ffffff;
+  --color-surface: #f5f7f8;       /* cards, product tiles */
+  --color-surface-alt: #eef1f2;   /* nested/secondary surfaces */
+  --color-border: #e2e5e7;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-accent: #00c896;        /* brand teal, same as dark mode */
+  --color-accent-hover: #00b587;
+  --color-price: #00c896;
+  --color-price-strike: #9ca3af;
+  --color-badge-bg: #00c896;
+  --color-badge-text: #ffffff;
+  --color-danger: #e5484d;
+
+  --background: #ffffff;
+  --foreground: #111827;
 }
 
 html.dark {
@@ -17,22 +35,22 @@ body {
 }
 
 /* ============================================================================== */
-/* LIGHT MODE ENHANCED STYLING SYSTEM */
+/* LIGHT MODE DESIGN TOKEN MAPPINGS */
 /* ============================================================================== */
 
 html.light body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
 }
 
 html.light header {
   background-color: rgba(255, 255, 255, 0.95) !important;
-  border-color: #e2e8f0 !important;
+  border-color: var(--color-border) !important;
 }
 
-/* Container & Card Background Overrides for Light Mode */
+/* Surfaces & Container Card Tokens in Light Mode */
 html.light .bg-slate-950:not(button):not(a):not(.btn) {
-  background-color: #ffffff !important;
+  background-color: var(--color-bg) !important;
 }
 
 html.light .bg-slate-900:not(button):not(a):not(.btn),
@@ -42,88 +60,110 @@ html.light .bg-slate-900\/70:not(button):not(a):not(.btn),
 html.light .bg-slate-900\/60:not(button):not(a):not(.btn),
 html.light .bg-slate-900\/50:not(button):not(a):not(.btn),
 html.light .bg-slate-900\/40:not(button):not(a):not(.btn) {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
 }
 
 html.light .bg-slate-950\/60,
 html.light .bg-slate-950\/50,
 html.light .bg-slate-950\/40,
 html.light .bg-slate-950\/80 {
-  background-color: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
+  background-color: var(--color-surface-alt) !important;
+  border-color: var(--color-border) !important;
 }
 
 html.light .border-slate-800,
 html.light .border-slate-800\/90,
 html.light .border-slate-800\/80,
 html.light .border-slate-800\/60 {
-  border-color: #cbd5e1 !important;
+  border-color: var(--color-border) !important;
 }
 
 /* Input & Select Box Light Mode Overrides */
 html.light input:not([type="checkbox"]):not([type="radio"]),
 html.light select,
 html.light textarea {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
+  background-color: var(--color-bg) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
 }
 
 html.light input::placeholder {
-  color: #64748b !important;
+  color: var(--color-text-secondary) !important;
 }
 
-/* Text Colors in Light Mode — Crisp Black & Dark Slate */
+/* Text Colors in Light Mode — WCAG AA High Contrast */
 html.light .text-white:not(button *):not(.bg-emerald-500 *):not(.bg-emerald-600 *):not(.bg-rose-500 *):not(.bg-slate-900 *):not(.bg-slate-950 *),
 html.light h1:not(button *):not(.bg-emerald-500 *),
 html.light h2:not(button *):not(.bg-emerald-500 *),
 html.light h3:not(button *):not(.bg-emerald-500 *),
 html.light h4:not(button *):not(.bg-emerald-500 *),
 html.light h5:not(button *):not(.bg-emerald-500 *) {
-  color: #020617 !important;
+  color: var(--color-text-primary) !important;
 }
 
 html.light .text-slate-200,
 html.light .text-slate-300 {
-  color: #1e293b !important;
+  color: var(--color-text-primary) !important;
 }
 
 html.light .text-slate-400,
 html.light .text-slate-500 {
-  color: #475569 !important;
+  color: var(--color-text-secondary) !important;
+}
+
+html.light .text-emerald-400 {
+  color: var(--color-accent) !important;
+}
+
+/* Prices & Badges Tokens in Light Mode */
+html.light .text-emerald-400.font-black,
+html.light .text-emerald-400.font-bold {
+  color: var(--color-price) !important;
+}
+
+html.light .line-through {
+  color: var(--color-price-strike) !important;
+}
+
+html.light .bg-emerald-500\/10 {
+  background-color: rgba(0, 200, 150, 0.12) !important;
 }
 
 /* ============================================================================== */
-/* CONSTANT VIBRANT BUTTON & ACCENT COLORS IN BOTH THEMES */
+/* ACCENT BUTTON TOKENS FOR LIGHT MODE */
 /* ============================================================================== */
 
-/* Emerald Primary CTA Button Constant */
 html.light .bg-emerald-500,
 html.light button.bg-emerald-500,
 html.light a.bg-emerald-500 {
-  background-color: #10b981 !important;
-  color: #020617 !important;
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-emerald-500:hover,
+html.light button.bg-emerald-500:hover,
+html.light a.bg-emerald-500:hover {
+  background-color: var(--color-accent-hover) !important;
 }
 
 html.light .bg-emerald-500 *,
 html.light button.bg-emerald-500 *,
 html.light a.bg-emerald-500 * {
-  color: #020617 !important;
+  color: #ffffff !important;
 }
 
 html.light .bg-emerald-600,
 html.light button.bg-emerald-600 {
-  background-color: #059669 !important;
+  background-color: var(--color-accent-hover) !important;
   color: #ffffff !important;
 }
 
-/* Dark Accent Buttons Constant in Light Mode */
 html.light a.bg-slate-900,
 html.light button.bg-slate-900 {
-  background-color: #0f172a !important;
+  background-color: var(--color-text-primary) !important;
   color: #ffffff !important;
-  border-color: #1e293b !important;
+  border-color: var(--color-border) !important;
 }
 
 html.light a.bg-slate-900 *,
@@ -133,18 +173,12 @@ html.light button.bg-slate-900 * {
 
 html.light a.bg-slate-900:hover,
 html.light button.bg-slate-900:hover {
-  background-color: #10b981 !important;
-  color: #020617 !important;
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
 }
 
-html.light a.bg-slate-900:hover *,
-html.light button.bg-slate-900:hover * {
-  color: #020617 !important;
-}
-
-/* Rose Alert / Badge Colors Constant */
 html.light .bg-rose-500 {
-  background-color: #f43f5e !important;
+  background-color: var(--color-danger) !important;
   color: #ffffff !important;
 }
 
@@ -163,6 +197,6 @@ html.light .bg-rose-500 * {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #10b981;
+  background: var(--color-accent, #00c896);
   border-radius: 4px;
 }
