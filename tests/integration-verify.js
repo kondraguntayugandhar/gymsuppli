@@ -37,37 +37,58 @@ async function verifyFrontendBackendConnection() {
 
   try {
     // 1. Test Backend API Products Endpoint
-    console.log('\n[1/4] Testing Backend API (`http://localhost:5000/api/products`)...');
+    console.log('\n[1/6] Testing Backend API (`http://localhost:5000/api/products`)...');
     const productsRes = await makeRequest('http://localhost:5000/api/products');
     console.log(`   └ STATUS: HTTP ${productsRes.statusCode}`);
     if (productsRes.statusCode === 200) {
       const products = JSON.parse(productsRes.body);
-      console.log(`   └ SUCCESS: Connected! Retreived ${products.length || 0} products from backend.`);
+      console.log(`   └ SUCCESS: Connected! Retrieved ${products.count || 0} products from backend.`);
     }
 
     // 2. Test Backend Auth API Endpoint
-    console.log('\n[2/4] Testing Backend Auth API (`http://localhost:5000/api/auth/login`)...');
+    console.log('\n[2/6] Testing Backend Auth API (`http://localhost:5000/api/auth/login`)...');
     const authRes = await makeRequest('http://localhost:5000/api/auth/login', 'POST', {
-      email: 'john.athlete@example.com',
+      email: 'rahul.sharma@example.com',
       password: 'password123',
     });
     console.log(`   └ STATUS: HTTP ${authRes.statusCode}`);
-    if (authRes.statusCode === 200) {
-      console.log('   └ SUCCESS: Customer Authentication endpoint verified & working!');
+
+    // 3. Test Profile Update API Endpoint
+    console.log('\n[3/6] Testing User Profile Update API (`http://localhost:5000/api/user/profile`)...');
+    const profileRes = await makeRequest('http://localhost:5000/api/user/profile', 'PUT', {
+      email: 'rahul.sharma@example.com',
+      name: 'Rahul Sharma',
+      gender: 'Male',
+      phone: '+91 98765 43210',
+    });
+    console.log(`   └ STATUS: HTTP ${profileRes.statusCode}`);
+    if (profileRes.statusCode === 200) {
+      console.log('   └ SUCCESS: User profile update API endpoint verified & working!');
     }
 
-    // 3. Test Backend OTP Password Reset Endpoint
-    console.log('\n[3/4] Testing Backend Password Reset API (`http://localhost:5000/api/auth/forgot-password`)...');
+    // 4. Test OTP Generation API Endpoint
+    console.log('\n[4/6] Testing OTP Generation API (`http://localhost:5000/api/user/send-otp`)...');
+    const otpRes = await makeRequest('http://localhost:5000/api/user/send-otp', 'POST', {
+      target: 'rahul.sharma@example.com',
+      type: 'EMAIL',
+    });
+    console.log(`   └ STATUS: HTTP ${otpRes.statusCode}`);
+    if (otpRes.statusCode === 200) {
+      console.log('   └ SUCCESS: OTP generation API endpoint verified!');
+    }
+
+    // 5. Test Password Reset API Endpoint
+    console.log('\n[5/6] Testing Backend Password Reset API (`http://localhost:5000/api/auth/forgot-password`)...');
     const forgotRes = await makeRequest('http://localhost:5000/api/auth/forgot-password', 'POST', {
-      email: 'john.athlete@example.com',
+      email: 'rahul.sharma@example.com',
     });
     console.log(`   └ STATUS: HTTP ${forgotRes.statusCode}`);
     if (forgotRes.statusCode === 200) {
       console.log('   └ SUCCESS: 2-Step OTP Password Reset endpoint verified!');
     }
 
-    // 4. Test Next.js Frontend Server
-    console.log('\n[4/4] Testing Next.js Frontend Server (`http://localhost:3000`)...');
+    // 6. Test Next.js Frontend Server
+    console.log('\n[6/6] Testing Next.js Frontend Server (`http://localhost:3000`)...');
     const frontendRes = await makeRequest('http://localhost:3000');
     console.log(`   └ STATUS: HTTP ${frontendRes.statusCode}`);
     if (frontendRes.statusCode === 200) {

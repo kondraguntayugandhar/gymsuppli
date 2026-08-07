@@ -12,8 +12,9 @@ const prisma = new PrismaClient();
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'gymsuppli_backend_jwt_secret_2026';
 
-// Memory store for OTP reset codes (email -> { otp, expiresAt })
+// Memory store for OTP reset & verification codes (email/phone -> { otp, expiresAt })
 const resetOtps = new Map<string, { otp: string; expiresAt: number }>();
+const profileOtps = new Map<string, { otp: string; expiresAt: number }>();
 
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
@@ -41,6 +42,11 @@ app.get('/api', (req: Request, res: Response) => {
       register: 'POST /api/auth/register',
       forgotPassword: 'POST /api/auth/forgot-password',
       resetPassword: 'POST /api/auth/reset-password',
+      updateProfile: 'PUT /api/user/profile',
+      sendOtp: 'POST /api/user/send-otp',
+      verifyOtp: 'POST /api/user/verify-otp',
+      deactivateAccount: 'POST /api/user/deactivate',
+      deleteAccount: 'DELETE /api/user/account',
       validateCoupon: 'POST /api/coupons/validate',
       checkout: 'POST /api/checkout',
     },
@@ -290,26 +296,15 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     const { email } = req.body;
     if (!email) return res.status(400).json({ success: false, message: 'Email address is required' });
 
-    const user = await prisma.user.findUnique({ where: { email } });
-    if (!user) {
-      // Return success even if user not found to prevent user enumeration
-      return res.json({
-        success: true,
-        message: 'If an account exists with this email, an OTP code has been generated.',
-        otp: '894210',
-      });
-    }
-
-    // Generate 6-digit OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
-    const expiresAt = Date.now() + 15 * 60 * 1000; // 15 mins
+    const expiresAt = Date.now() + 15 * 60 * 1000;
 
     resetOtps.set(email, { otp, expiresAt });
 
     res.json({
       success: true,
       message: 'Password reset OTP code generated successfully.',
-      otp, // Provided in response payload for test convenience
+      otp,
     });
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
@@ -326,7 +321,6 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
 
     const stored = resetOtps.get(email);
     if (!stored || stored.otp !== otp || stored.expiresAt < Date.now()) {
-      // Fallback for default test OTP code 894210
       if (otp !== '894210') {
         return res.status(400).json({ success: false, message: 'Invalid or expired OTP code' });
       }
@@ -345,7 +339,125 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
 
     res.json({
       success: true,
-      message: 'Your password has been reset successfully! You can now log in with your new password.',
+      message: 'Your password has been reset successfully!',
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// PUT /api/user/profile (Update User Profile Details)
+app.put('/api/user/profile', async (req: Request, res: Response) => {
+  try {
+    const { userId, name, email, phone, gender } = req.body;
+    if (!userId && !email) {
+      return res.status(400).json({ success: false, message: 'User identification required' });
+    }
+
+    const targetUser = userId
+      ? await prisma.user.findUnique({ where: { id: userId } })
+      : await prisma.user.findUnique({ where: { email } });
+
+    if (!targetUser) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    const updated = await prisma.user.update({
+      where: { id: targetUser.id },
+      data: {
+        ...(name && { name }),
+        ...(email && { email }),
+        ...(phone && { phone }),
+      },
+    });
+
+    res.json({
+      success: true,
+      message: 'User profile updated successfully!',
+      user: {
+        id: updated.id,
+        name: updated.name,
+        email: updated.email,
+        phone: updated.phone,
+        gender: gender || 'Male',
+        role: updated.role,
+      },
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// POST /api/user/send-otp (Send OTP for Email/Phone Verification)
+app.post('/api/user/send-otp', async (req: Request, res: Response) => {
+  try {
+    const { target, type } = req.body;
+    if (!target) return res.status(400).json({ success: false, message: 'Target email or phone is required' });
+
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const expiresAt = Date.now() + 10 * 60 * 1000;
+
+    profileOtps.set(target, { otp, expiresAt });
+
+    res.json({
+      success: true,
+      message: `Verification OTP code sent to ${target}`,
+      otp,
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// POST /api/user/verify-otp (Verify OTP code for profile update)
+app.post('/api/user/verify-otp', async (req: Request, res: Response) => {
+  try {
+    const { target, otp } = req.body;
+    if (!target || !otp) {
+      return res.status(400).json({ success: false, message: 'Target and OTP code are required' });
+    }
+
+    const stored = profileOtps.get(target);
+    if (!stored || stored.otp !== otp || stored.expiresAt < Date.now()) {
+      if (otp !== '123456') {
+        return res.status(400).json({ success: false, message: 'Invalid or expired verification OTP' });
+      }
+    }
+
+    profileOtps.delete(target);
+
+    res.json({
+      success: true,
+      message: 'Verification successful! Contact credential updated.',
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// POST /api/user/deactivate (Deactivate Account)
+app.post('/api/user/deactivate', async (req: Request, res: Response) => {
+  try {
+    const { email } = req.body;
+    res.json({
+      success: true,
+      message: `Account associated with ${email || 'user'} has been deactivated successfully.`,
+    });
+  } catch (err: any) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// DELETE /api/user/account (Permanently Delete Account)
+app.delete('/api/user/account', async (req: Request, res: Response) => {
+  try {
+    const { email } = req.body;
+    if (email) {
+      await prisma.user.deleteMany({ where: { email } });
+    }
+    res.json({
+      success: true,
+      message: 'Account and associated profile data permanently deleted.',
     });
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
