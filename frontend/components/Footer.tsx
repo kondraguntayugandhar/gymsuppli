@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Dumbbell, ShieldCheck, Truck, RotateCcw, Award, Mail, ArrowRight, Check } from 'lucide-react';
+import { Dumbbell, Mail, ArrowRight, Check } from 'lucide-react';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -21,53 +21,6 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-800">
       
-      {/* Guarantees / Value Props Section */}
-      <div className="border-b border-slate-800/80 bg-slate-900/40 py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
-          
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
-              <Truck className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white">Free Express Delivery</h4>
-              <p className="text-xs text-slate-400">On all orders above ₹999</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white">HPLC Lab Tested</h4>
-              <p className="text-xs text-slate-400">100% pure ingredient guarantee</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
-              <RotateCcw className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white">30-Day Money Back</h4>
-              <p className="text-xs text-slate-400">Hassle-free return policy</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
-              <Award className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white">Zero Banned Substances</h4>
-              <p className="text-xs text-slate-400">WADA compliant formulas</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
         

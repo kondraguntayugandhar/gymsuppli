@@ -17,6 +17,7 @@ import {
   Lock,
   X,
   ArrowRight,
+  Award,
 } from 'lucide-react';
 import { mockProducts } from '@/data/products';
 import { mockReviews } from '@/data/reviews';
@@ -322,21 +323,46 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-center">
-            <div className="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/80">
-              <Truck className="w-5 h-5 text-emerald-400 mx-auto mb-1" />
-              <p className="text-[10px] font-bold text-white">Free Delivery</p>
-              <p className="text-[9px] text-slate-400">On orders over ₹999</p>
+          {/* Trust Guarantee Badges Section */}
+          <div className="grid grid-cols-2 gap-3 pt-6 border-t border-slate-800">
+            <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
+                <Truck className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-white">Free Express Delivery</h4>
+                <p className="text-[10px] text-slate-400">On all orders above ₹999</p>
+              </div>
             </div>
-            <div className="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/80">
-              <ShieldCheck className="w-5 h-5 text-emerald-400 mx-auto mb-1" />
-              <p className="text-[10px] font-bold text-white">HPLC Tested</p>
-              <p className="text-[9px] text-slate-400">100% pure formula</p>
+
+            <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-white">HPLC Lab Tested</h4>
+                <p className="text-[10px] text-slate-400">100% pure ingredient guarantee</p>
+              </div>
             </div>
-            <div className="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/80">
-              <RotateCcw className="w-5 h-5 text-emerald-400 mx-auto mb-1" />
-              <p className="text-[10px] font-bold text-white">30-Day Guarantee</p>
-              <p className="text-[9px] text-slate-400">Money back assurance</p>
+
+            <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
+                <RotateCcw className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-white">30-Day Money Back</h4>
+                <p className="text-[10px] text-slate-400">Hassle-free return policy</p>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800 flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0">
+                <Award className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-white">Zero Banned Substances</h4>
+                <p className="text-[10px] text-slate-400">WADA compliant formulas</p>
+              </div>
             </div>
           </div>
 
