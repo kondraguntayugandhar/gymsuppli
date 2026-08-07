@@ -4,24 +4,23 @@
 /* DESIGN TOKENS (LIGHT MODE SCOPED ONLY — DARK MODE UNTOUCHED) */
 /* ============================================================================== */
 
-:root,
-html.light {
+:root, html.light {
   --color-bg: #ffffff;
-  --color-surface: #f8fafc;
-  --color-surface-alt: #f1f5f9;
-  --color-border: #cbd5e1;
-  --color-text-primary: #0f172a;    /* Crisp Solid Black */
-  --color-text-secondary: #0f172a;  /* All former grey text is now crisp solid black */
-  --color-accent: #00c896;        /* Brand Teal */
+  --color-surface: #f5f7f8;       /* cards, product tiles */
+  --color-surface-alt: #eef1f2;   /* nested/secondary surfaces */
+  --color-border: #e2e5e7;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-accent: #00c896;        /* brand teal, same as dark mode */
   --color-accent-hover: #00b587;
   --color-price: #00c896;
-  --color-price-strike: #64748b;
+  --color-price-strike: #9ca3af;
   --color-badge-bg: #00c896;
   --color-badge-text: #ffffff;
   --color-danger: #e5484d;
 
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #111827;
 }
 
 html.dark {
@@ -36,7 +35,7 @@ body {
 }
 
 /* ============================================================================== */
-/* LIGHT MODE DESIGN TOKEN MAPPINGS — ALL GREY TEXT FORCED TO BLACK */
+/* LIGHT MODE DESIGN TOKEN MAPPINGS */
 /* ============================================================================== */
 
 html.light body {
@@ -65,24 +64,12 @@ html.light .bg-slate-900\/40:not(button):not(a):not(.btn) {
   border-color: var(--color-border) !important;
 }
 
-/* Variant Hover Bar & Overlay Light Mode Overrides */
-html.light .bg-slate-950\/85,
-html.light .bg-slate-950\/80,
 html.light .bg-slate-950\/60,
 html.light .bg-slate-950\/50,
-html.light .bg-slate-950\/40 {
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-html.light .bg-slate-950\/85 button:not(.bg-emerald-500) {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-
-html.light .bg-slate-950\/85 button:not(.bg-emerald-500):hover {
-  background-color: #e2e8f0 !important;
+html.light .bg-slate-950\/40,
+html.light .bg-slate-950\/80 {
+  background-color: var(--color-surface-alt) !important;
+  border-color: var(--color-border) !important;
 }
 
 html.light .border-slate-800,
@@ -102,32 +89,27 @@ html.light textarea {
 }
 
 html.light input::placeholder {
-  color: #475569 !important;
+  color: var(--color-text-secondary) !important;
 }
 
-/* All Text Colors in Light Mode — Forced Solid Black */
+/* Text Colors in Light Mode — WCAG AA High Contrast */
 html.light .text-white:not(button *):not(.bg-emerald-500 *):not(.bg-emerald-600 *):not(.bg-rose-500 *):not(.bg-slate-900 *):not(.bg-slate-950 *),
 html.light h1:not(button *):not(.bg-emerald-500 *),
 html.light h2:not(button *):not(.bg-emerald-500 *),
 html.light h3:not(button *):not(.bg-emerald-500 *),
 html.light h4:not(button *):not(.bg-emerald-500 *),
-html.light h5:not(button *):not(.bg-emerald-500 *),
-html.light p:not(button *):not(.bg-emerald-500 *),
-html.light span:not(button *):not(.bg-emerald-500 *):not(.bg-rose-500 *):not(.text-emerald-400 *),
-html.light label {
+html.light h5:not(button *):not(.bg-emerald-500 *) {
   color: var(--color-text-primary) !important;
 }
 
-/* Force All Tailwind Grey Text Classes to Solid Black in Light Mode */
 html.light .text-slate-200,
-html.light .text-slate-300,
+html.light .text-slate-300 {
+  color: var(--color-text-primary) !important;
+}
+
 html.light .text-slate-400,
-html.light .text-slate-500,
-html.light .text-slate-600,
-html.light .text-gray-400,
-html.light .text-gray-500,
-html.light .text-gray-600 {
-  color: #0f172a !important;
+html.light .text-slate-500 {
+  color: var(--color-text-secondary) !important;
 }
 
 html.light .text-emerald-400 {
