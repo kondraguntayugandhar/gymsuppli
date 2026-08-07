@@ -41,6 +41,33 @@ export default function AccountSettingsPage() {
   const { user, isAuthenticated, logout } = useAuth();
   const { wishlistCount } = useWishlist();
 
+  // Personal Information State (Declared at top level per React Rules of Hooks)
+  const [isEditing, setIsEditing] = useState(false);
+  const [fullName, setFullName] = useState(user?.name || 'Rahul Sharma');
+  const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>('Male');
+  const [email, setEmail] = useState(user?.email || 'rahul.sharma@example.com');
+  const [phone, setPhone] = useState(user?.phone || '+91 98765 43210');
+
+  // Loading & Validation States
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  // OTP Verification Modals State
+  const [showEmailOtpModal, setShowEmailOtpModal] = useState(false);
+  const [showPhoneOtpModal, setShowPhoneOtpModal] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [otpSentMsg, setOtpSentMsg] = useState('');
+
+  // Auxiliary Modals State
+  const [showTaxModal, setShowTaxModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState<string | null>(null);
+  const [showDeactivateModal, setShowDeactivateModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+
+  // FAQ Accordion Toggle State
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
   // Guest-checkout-aware logic
   if (!isAuthenticated) {
     return (
@@ -72,33 +99,6 @@ export default function AccountSettingsPage() {
       </div>
     );
   }
-
-  // Personal Information State
-  const [isEditing, setIsEditing] = useState(false);
-  const [fullName, setFullName] = useState(user?.name || 'Rahul Sharma');
-  const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>('Male');
-  const [email, setEmail] = useState(user?.email || 'rahul.sharma@example.com');
-  const [phone, setPhone] = useState(user?.phone || '+91 98765 43210');
-
-  // Loading & Validation States
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
-
-  // OTP Verification Modals State
-  const [showEmailOtpModal, setShowEmailOtpModal] = useState(false);
-  const [showPhoneOtpModal, setShowPhoneOtpModal] = useState(false);
-  const [otpCode, setOtpCode] = useState('');
-  const [otpSentMsg, setOtpSentMsg] = useState('');
-
-  // Auxiliary Modals State
-  const [showTaxModal, setShowTaxModal] = useState(false);
-  const [showPaymentModal, setShowPaymentModal] = useState<string | null>(null);
-  const [showDeactivateModal, setShowDeactivateModal] = useState(false);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
-
-  // FAQ Accordion Toggle State
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   // Save Profile Handler
   const handleSaveProfile = (e: React.FormEvent) => {
