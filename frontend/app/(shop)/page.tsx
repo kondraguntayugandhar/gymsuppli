@@ -159,14 +159,12 @@ export default function HomePage() {
 
       {/* FLAVOUR & VARIANT SHOWCASE SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-4">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-extrabold">
-            <Sliders className="w-4 h-4" /> Pick Your Flavour & Container Size
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <h2 className="text-xs font-black uppercase tracking-widest text-emerald-400">Pick Your Flavour & Container Size</h2>
+            <h3 className="text-2xl font-black text-white">EXPLORE ALL FLAVOUR VARIANTS</h3>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-white uppercase">
-            EXPLORE ALL FLAVOUR VARIANTS
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-400 max-w-md">
             Clicking any flavour card below automatically opens the product detail page with your chosen flavour pre-selected!
           </p>
         </div>
@@ -221,9 +219,11 @@ export default function HomePage() {
 
       {/* FEATURED ESSENTIALS DUAL SPOTLIGHT (CREATINE & FISH OIL) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="text-center space-y-2">
-          <h2 className="text-xs font-black uppercase tracking-widest text-emerald-400">The Daily Essentials</h2>
-          <h3 className="text-2xl sm:text-3xl font-black text-white">THE FOUNDATION OF EVERY STACK</h3>
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <h2 className="text-xs font-black uppercase tracking-widest text-emerald-400">The Daily Essentials</h2>
+            <h3 className="text-2xl font-black text-white">THE FOUNDATION OF EVERY STACK</h3>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
