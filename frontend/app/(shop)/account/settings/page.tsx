@@ -182,18 +182,6 @@ export default function AccountSettingsPage() {
         {/* ============================================================================== */}
         <aside className={`lg:block ${isMobileNavOpen ? 'block' : 'hidden'} space-y-6 sticky top-24 z-20`}>
           
-          {/* User Greeting Card */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 flex items-center gap-3.5 shadow-xl">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-black text-lg flex items-center justify-center shadow-lg">
-              {user?.name.charAt(0) || 'R'}
-            </div>
-            <div className="overflow-hidden">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 block">Hello,</span>
-              <h2 className="text-sm font-black text-white truncate">{user?.name || 'Rahul Sharma'}</h2>
-              <span className="text-[11px] text-emerald-400 font-semibold truncate block">{user?.email || 'rahul.sharma@example.com'}</span>
-            </div>
-          </div>
-
           {/* Sidebar Menu Sections */}
           <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-4 space-y-5 text-xs">
             
