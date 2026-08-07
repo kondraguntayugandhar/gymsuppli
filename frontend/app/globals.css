@@ -16,28 +16,32 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Light Mode Overrides when html has class "light" */
+/* ============================================================================== */
+/* LIGHT MODE ENHANCED STYLING SYSTEM */
+/* ============================================================================== */
+
 html.light body {
   background-color: #f8fafc;
   color: #0f172a;
 }
 
 html.light header {
-  background-color: rgba(255, 255, 255, 0.9);
-  border-color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #e2e8f0 !important;
 }
 
-html.light .bg-slate-950 {
+/* Container & Card Background Overrides for Light Mode */
+html.light .bg-slate-950:not(button):not(a):not(.btn) {
   background-color: #ffffff !important;
 }
 
-html.light .bg-slate-900:not(button):not(a),
-html.light .bg-slate-900\/90:not(button):not(a),
-html.light .bg-slate-900\/80:not(button):not(a),
-html.light .bg-slate-900\/70:not(button):not(a),
-html.light .bg-slate-900\/60:not(button):not(a),
-html.light .bg-slate-900\/50:not(button):not(a),
-html.light .bg-slate-900\/40:not(button):not(a) {
+html.light .bg-slate-900:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/90:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/80:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/70:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/60:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/50:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/40:not(button):not(a):not(.btn) {
   background-color: #ffffff !important;
   border-color: #e2e8f0 !important;
 }
@@ -54,29 +58,57 @@ html.light .border-slate-800,
 html.light .border-slate-800\/90,
 html.light .border-slate-800\/80,
 html.light .border-slate-800\/60 {
-  border-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
 }
 
-/* Base text color overrides for Light Mode */
-html.light h1:not(.bg-gradient-to-r *),
-html.light h2:not(.bg-gradient-to-r *),
-html.light h3:not(.bg-gradient-to-r *),
-html.light h4:not(.bg-gradient-to-r *),
-html.light p:not(.btn *),
-html.light span:not(.bg-emerald-500 *):not(.bg-rose-500 *):not(.bg-amber-500 *) {
-  color: #0f172a;
+/* Input & Select Box Light Mode Overrides */
+html.light input:not([type="checkbox"]):not([type="radio"]),
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
 }
 
-html.light .text-slate-300,
-html.light .text-slate-400 {
-  color: #475569;
+html.light input::placeholder {
+  color: #64748b !important;
 }
 
-/* ALWAYS PRESERVE CONSTANT VIBRANT BUTTON COLORS IN LIGHT MODE */
+/* Text Colors in Light Mode — Crisp Black & Dark Slate */
+html.light .text-white:not(button *):not(.bg-emerald-500 *):not(.bg-emerald-600 *):not(.bg-rose-500 *):not(.bg-slate-900 *):not(.bg-slate-950 *),
+html.light h1:not(button *):not(.bg-emerald-500 *),
+html.light h2:not(button *):not(.bg-emerald-500 *),
+html.light h3:not(button *):not(.bg-emerald-500 *),
+html.light h4:not(button *):not(.bg-emerald-500 *),
+html.light h5:not(button *):not(.bg-emerald-500 *) {
+  color: #020617 !important;
+}
+
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-400,
+html.light .text-slate-500 {
+  color: #475569 !important;
+}
+
+/* ============================================================================== */
+/* CONSTANT VIBRANT BUTTON & ACCENT COLORS IN BOTH THEMES */
+/* ============================================================================== */
+
+/* Emerald Primary CTA Button Constant */
 html.light .bg-emerald-500,
 html.light button.bg-emerald-500,
 html.light a.bg-emerald-500 {
   background-color: #10b981 !important;
+  color: #020617 !important;
+}
+
+html.light .bg-emerald-500 *,
+html.light button.bg-emerald-500 *,
+html.light a.bg-emerald-500 * {
   color: #020617 !important;
 }
 
@@ -86,11 +118,17 @@ html.light button.bg-emerald-600 {
   color: #ffffff !important;
 }
 
+/* Dark Accent Buttons Constant in Light Mode */
 html.light a.bg-slate-900,
 html.light button.bg-slate-900 {
   background-color: #0f172a !important;
   color: #ffffff !important;
   border-color: #1e293b !important;
+}
+
+html.light a.bg-slate-900 *,
+html.light button.bg-slate-900 * {
+  color: #ffffff !important;
 }
 
 html.light a.bg-slate-900:hover,
@@ -99,13 +137,18 @@ html.light button.bg-slate-900:hover {
   color: #020617 !important;
 }
 
-html.light .text-slate-950,
-html.light .text-slate-950 * {
+html.light a.bg-slate-900:hover *,
+html.light button.bg-slate-900:hover * {
   color: #020617 !important;
 }
 
+/* Rose Alert / Badge Colors Constant */
 html.light .bg-rose-500 {
   background-color: #f43f5e !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-rose-500 * {
   color: #ffffff !important;
 }
 
