@@ -65,12 +65,24 @@ html.light .bg-slate-900\/40:not(button):not(a):not(.btn) {
   border-color: var(--color-border) !important;
 }
 
+/* Variant Hover Bar & Overlay Light Mode Overrides */
+html.light .bg-slate-950\/85,
+html.light .bg-slate-950\/80,
 html.light .bg-slate-950\/60,
 html.light .bg-slate-950\/50,
-html.light .bg-slate-950\/40,
-html.light .bg-slate-950\/80 {
-  background-color: var(--color-surface-alt) !important;
-  border-color: var(--color-border) !important;
+html.light .bg-slate-950\/40 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-slate-950\/85 button:not(.bg-emerald-500) {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-slate-950\/85 button:not(.bg-emerald-500):hover {
+  background-color: #e2e8f0 !important;
 }
 
 html.light .border-slate-800,
