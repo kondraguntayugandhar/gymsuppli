@@ -12,6 +12,8 @@ import {
   HeartPulse,
   Sliders,
   Check,
+  Star,
+  ShoppingBag,
 } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import { mockProducts } from '@/data/products';
@@ -43,6 +45,9 @@ export default function HomePage() {
       basePrice: v.price,
       image: getFlavourImage(p.slug, v.flavour, p.images[0]?.url),
       categoryName: p.categoryName,
+      tagline: p.tagline,
+      rating: p.rating,
+      reviewCount: p.reviewCount,
     }))
   );
 
@@ -169,51 +174,102 @@ export default function HomePage() {
           </p>
         </div>
 
+        {/* Flavour Cards Grid styled identically to ProductCard */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {homepageVariants.slice(0, 8).map((variant) => (
-            <Link
-              key={variant.variantId}
-              href={`/products/${variant.productSlug}?variant=${variant.variantId}`}
-              className="group bg-slate-900/60 border border-slate-800/90 hover:border-emerald-500/60 rounded-3xl p-5 flex flex-col justify-between space-y-4 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/10 relative overflow-hidden"
-            >
-              <div className="space-y-3">
-                <div className="aspect-square rounded-2xl bg-slate-950 overflow-hidden relative border border-slate-800">
-                  <img
-                    src={variant.image}
-                    alt={variant.flavour}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500 text-slate-950 shadow-md">
-                    {variant.flavour}
-                  </span>
+          {homepageVariants.slice(0, 8).map((variant) => {
+            const hasDiscount = variant.basePrice > variant.price;
+            const discountPercentage = hasDiscount
+              ? Math.round(((variant.basePrice - variant.price) / variant.basePrice) * 100)
+              : 0;
+
+            return (
+              <div
+                key={variant.variantId}
+                className="group relative bg-slate-900/70 border border-slate-800/80 hover:border-emerald-500/50 rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/10 flex flex-col justify-between"
+              >
+                {/* Image & Badges */}
+                <div className="relative aspect-square w-full bg-slate-950/60 overflow-hidden">
+                  <Link
+                    href={`/products/${variant.productSlug}?variant=${variant.variantId}`}
+                    className="block w-full h-full"
+                  >
+                    <img
+                      src={variant.image}
+                      alt={variant.flavour}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </Link>
+
+                  <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-emerald-500 text-slate-950 shadow-md">
+                      {variant.flavour}
+                    </span>
+                    {hasDiscount && (
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-rose-500 text-white shadow-md">
+                        -{discountPercentage}% OFF
+                      </span>
+                    )}
+                  </div>
                 </div>
 
-                <div>
-                  <span className="text-[10px] font-extrabold uppercase text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
-                    {variant.categoryName}
-                  </span>
-                  <h4 className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors mt-1 line-clamp-1">
-                    {variant.productName}
-                  </h4>
-                  <p className="text-[11px] font-semibold text-slate-300 mt-0.5">
-                    Size: {variant.weight}
-                  </p>
-                </div>
-              </div>
+                {/* Card Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-3 font-sans">
+                  <div>
+                    <div className="flex items-center justify-between text-xs mb-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                        {variant.categoryName}
+                      </span>
+                      <div className="flex items-center text-amber-400 font-bold text-xs">
+                        <Star className="w-3.5 h-3.5 fill-current mr-1" />
+                        {variant.rating}
+                        <span className="text-slate-500 font-normal ml-1">({variant.reviewCount})</span>
+                      </div>
+                    </div>
 
-              <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-black text-emerald-400">₹{variant.price}</span>
-                  {variant.basePrice > variant.price && (
-                    <span className="text-[10px] text-slate-500 line-through ml-1">₹{variant.basePrice}</span>
-                  )}
+                    <Link href={`/products/${variant.productSlug}?variant=${variant.variantId}`}>
+                      <h3 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors line-clamp-1">
+                        {variant.productName}
+                      </h3>
+                    </Link>
+
+                    <p className="text-xs text-slate-400 line-clamp-2 mt-1 font-normal">
+                      {variant.tagline}
+                    </p>
+                  </div>
+
+                  <div className="text-[11px] font-semibold text-slate-300 bg-slate-950/60 px-3 py-1.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2 overflow-hidden">
+                    <span className="text-slate-400 font-medium whitespace-nowrap flex-shrink-0">Option:</span>
+                    <span className="text-slate-200 font-semibold truncate text-right">
+                      {variant.weight} • {variant.flavour}
+                    </span>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                    <div>
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-base font-black text-white">
+                          ₹{variant.price.toFixed(0)}
+                        </span>
+                        {hasDiscount && (
+                          <span className="text-xs text-slate-500 line-through">
+                            ₹{variant.basePrice.toFixed(0)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <Link
+                      href={`/products/${variant.productSlug}?variant=${variant.variantId}`}
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-md shadow-emerald-500/20 active:scale-95"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5" /> Select
+                    </Link>
+                  </div>
                 </div>
-                <span className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition-all flex items-center gap-1 shadow-md">
-                  Select <ArrowRight className="w-3.5 h-3.5" />
-                </span>
+
               </div>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -229,53 +285,109 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           
           {/* Spotlight 1: Creatine */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 p-6 sm:p-8 overflow-hidden group hover:border-emerald-500/40 transition-all">
+          <div className="group relative bg-slate-900/70 border border-slate-800/80 hover:border-emerald-500/50 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/10">
             <div className="flex flex-col sm:flex-row gap-6 items-center">
-              <div className="w-full sm:w-1/2 aspect-square rounded-2xl bg-slate-950 overflow-hidden relative">
+              <div className="w-full sm:w-1/2 aspect-square rounded-2xl bg-slate-950 overflow-hidden relative border border-slate-800">
                 <img
                   src="/images/creatine.jpg"
                   alt="Creatine"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-              </div>
-              <div className="w-full sm:w-1/2 space-y-4">
-                <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  STRENGTH & POWER
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500 text-slate-950 shadow-md">
+                  BEST SELLER
                 </span>
-                <h4 className="text-xl font-bold text-white">Micronized Creatine</h4>
-                <p className="text-xs text-slate-400">5g pure Creapure® grade per serving with instant mixability in water.</p>
-                <Link
-                  href="/products/pure-micronized-creatine-monohydrate"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300"
-                >
-                  View Product Details & Flavours <ArrowRight className="w-4 h-4" />
-                </Link>
+              </div>
+              <div className="w-full sm:w-1/2 space-y-4 font-sans">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                    STRENGTH & POWER
+                  </span>
+                  <div className="flex items-center text-amber-400 font-bold text-xs">
+                    <Star className="w-3.5 h-3.5 fill-current mr-1" />
+                    4.9 <span className="text-slate-500 font-normal ml-1">(342)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xl font-black text-white group-hover:text-emerald-400 transition-colors">
+                    Micronized Creatine
+                  </h4>
+                  <p className="text-xs text-slate-400 mt-1">
+                    5g pure Creapure® grade per serving with instant mixability in water.
+                  </p>
+                </div>
+
+                <div className="text-[11px] font-semibold text-slate-300 bg-slate-950/60 px-3 py-1.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
+                  <span className="text-slate-400 font-medium">Option:</span>
+                  <span className="text-slate-200 font-semibold">250g (50 Servings) • Unflavoured</span>
+                </div>
+
+                <div className="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-lg font-black text-white">₹1,199</span>
+                    <span className="text-xs text-slate-500 line-through">₹1,499</span>
+                  </div>
+                  <Link
+                    href="/products/pure-micronized-creatine-monohydrate"
+                    className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-md shadow-emerald-500/20 flex items-center gap-1.5"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" /> View Details
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Spotlight 2: Fish Oil */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 p-6 sm:p-8 overflow-hidden group hover:border-teal-500/40 transition-all">
+          <div className="group relative bg-slate-900/70 border border-slate-800/80 hover:border-emerald-500/50 rounded-3xl p-6 sm:p-8 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/10">
             <div className="flex flex-col sm:flex-row gap-6 items-center">
-              <div className="w-full sm:w-1/2 aspect-square rounded-2xl bg-slate-950 overflow-hidden relative">
+              <div className="w-full sm:w-1/2 aspect-square rounded-2xl bg-slate-950 overflow-hidden relative border border-slate-800">
                 <img
                   src="/images/fish_oil.jpg"
                   alt="Fish Oil"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-              </div>
-              <div className="w-full sm:w-1/2 space-y-4">
-                <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20">
-                  JOINTS & CARDIAC HEALTH
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-500 text-slate-950 shadow-md">
+                  TOP RATED
                 </span>
-                <h4 className="text-xl font-bold text-white">Triple Strength Omega-3</h4>
-                <p className="text-xs text-slate-400">900mg EPA & 600mg DHA per softgel with zero fishy burps.</p>
-                <Link
-                  href="/products/triple-strength-omega-3-fish-oil"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-teal-400 hover:text-teal-300"
-                >
-                  View Product Details <ArrowRight className="w-4 h-4" />
-                </Link>
+              </div>
+              <div className="w-full sm:w-1/2 space-y-4 font-sans">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded">
+                    JOINTS & CARDIAC HEALTH
+                  </span>
+                  <div className="flex items-center text-amber-400 font-bold text-xs">
+                    <Star className="w-3.5 h-3.5 fill-current mr-1" />
+                    4.8 <span className="text-slate-500 font-normal ml-1">(215)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xl font-black text-white group-hover:text-emerald-400 transition-colors">
+                    Triple Strength Omega-3
+                  </h4>
+                  <p className="text-xs text-slate-400 mt-1">
+                    900mg EPA & 600mg DHA per softgel with zero fishy burps.
+                  </p>
+                </div>
+
+                <div className="text-[11px] font-semibold text-slate-300 bg-slate-950/60 px-3 py-1.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2">
+                  <span className="text-slate-400 font-medium">Option:</span>
+                  <span className="text-slate-200 font-semibold">60 Softgels (30 Days) • Natural Lemon</span>
+                </div>
+
+                <div className="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-lg font-black text-white">₹1,199</span>
+                    <span className="text-xs text-slate-500 line-through">₹1,499</span>
+                  </div>
+                  <Link
+                    href="/products/triple-strength-omega-3-fish-oil"
+                    className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-md shadow-emerald-500/20 flex items-center gap-1.5"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" /> View Details
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
