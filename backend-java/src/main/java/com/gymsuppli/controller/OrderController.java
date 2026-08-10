@@ -1,12 +1,13 @@
 package com.gymsuppli.controller;
 
+import com.gymsuppli.dto.request.OrderRequest;
+import com.gymsuppli.dto.response.ApiResponse;
 import com.gymsuppli.model.Order;
-import com.gymsuppli.repository.OrderRepository;
+import com.gymsuppli.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -15,30 +16,41 @@ import java.util.List;
 public class OrderController {
 
     @Autowired
-    private OrderRepository orderRepository;
+    private OrderService orderService;
 
     @GetMapping
-    public List<Order> getAllOrders() {
-        return orderRepository.findAll();
+    public ResponseEntity<ApiResponse<List<Order>>> getAllOrders(@RequestParam(required = false) String email) {
+        if (email != null && !email.isBlank()) {
+            return ResponseEntity.ok(ApiResponse.success(orderService.getOrdersByUserEmail(email)));
+        }
+        return ResponseEntity.ok(ApiResponse.success(orderService.getAllOrders()));
+    }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<ApiResponse<List<Order>>> getOrdersByUserId(@PathVariable String userId) {
+        return ResponseEntity.ok(ApiResponse.success(orderService.getOrdersByUserId(userId)));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<Order>> getOrderById(@PathVariable String id) {
+        return ResponseEntity.ok(ApiResponse.success(orderService.getOrderById(id)));
     }
 
     @PostMapping
-    public Order createOrder(@RequestBody Order order) {
-        if (order.getId() == null) {
-            order.setId("ord-" + System.currentTimeMillis());
-        }
-        order.setCreatedAt(LocalDateTime.now());
-        return orderRepository.save(order);
+    public ResponseEntity<ApiResponse<Order>> createOrder(@RequestBody OrderRequest request) {
+        Order order = orderService.createOrder(request);
+        return ResponseEntity.ok(ApiResponse.success("Order created successfully", order));
     }
 
-    @PatchMapping("/{id}/status")
-    public ResponseEntity<Order> updateOrderStatus(@PathVariable String id, @RequestBody java.util.Map<String, String> body) {
-        String newStatus = body.get("status");
-        return orderRepository.findById(id)
-                .map(order -> {
-                    order.setStatus(newStatus);
-                    return ResponseEntity.ok(orderRepository.save(order));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    @PutMapping("/{id}/status")
+    public ResponseEntity<ApiResponse<Order>> updateOrderStatus(@PathVariable String id, @RequestParam String status) {
+        Order order = orderService.updateOrderStatus(id, status);
+        return ResponseEntity.ok(ApiResponse.success("Order status updated", order));
+    }
+
+    @PostMapping("/{id}/cancel")
+    public ResponseEntity<ApiResponse<Void>> cancelOrder(@PathVariable String id) {
+        orderService.cancelOrder(id);
+        return ResponseEntity.ok(ApiResponse.success("Order cancelled", null));
     }
 }

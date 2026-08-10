@@ -9,6 +9,9 @@ frontend/out/
 
 # Backend Build
 backend/dist/
+target/
+backend-java/target/
+
 
 # Environment Variables
 .env

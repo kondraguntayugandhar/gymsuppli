@@ -21,12 +21,43 @@ public class DataSeeder implements CommandLineRunner {
     @Autowired
     private OrderRepository orderRepository;
 
+    @Autowired
+    private CategoryRepository categoryRepository;
+
     @Override
     public void run(String... args) throws Exception {
+        if (categoryRepository.count() == 0) {
+            categoryRepository.save(Category.builder()
+                    .id("cat-1")
+                    .name("Creatine Monohydrate")
+                    .slug("creatine")
+                    .description("Ultra-pure micronized creatine for explosive muscle strength & power.")
+                    .productCount(12)
+                    .createdAt(LocalDateTime.now())
+                    .build());
+
+            categoryRepository.save(Category.builder()
+                    .id("cat-2")
+                    .name("Whey Isolate & Hydrolyzed")
+                    .slug("proteins")
+                    .description("100% Whey Isolate protein for rapid muscle recovery & lean growth.")
+                    .productCount(18)
+                    .createdAt(LocalDateTime.now())
+                    .build());
+
+            categoryRepository.save(Category.builder()
+                    .id("cat-3")
+                    .name("Pre-Workout & Pumps")
+                    .slug("pre-workout")
+                    .description("High-intensity pre-workout formula for max energy & vascularity.")
+                    .productCount(8)
+                    .createdAt(LocalDateTime.now())
+                    .build());
+        }
+
         if (userRepository.count() == 0) {
             System.out.println("🌱 Seeding Java Spring Boot Database with complete user and order details...");
 
-            // Seed COMPLETE Customer User Record: Rahul Sharma
             userRepository.save(User.builder()
                     .id("u-1")
                     .name("Rahul Sharma")
@@ -37,7 +68,6 @@ public class DataSeeder implements CommandLineRunner {
                     .createdAt(LocalDateTime.now())
                     .build());
 
-            // Seed Admin User
             userRepository.save(User.builder()
                     .id("u-admin")
                     .name("Yugandhar Admin")
@@ -48,7 +78,6 @@ public class DataSeeder implements CommandLineRunner {
                     .createdAt(LocalDateTime.now())
                     .build());
 
-            // Seed Products
             ProductVariant v1 = ProductVariant.builder()
                     .id("v-1-1")
                     .weight("250g (50 Servings)")
@@ -88,7 +117,6 @@ public class DataSeeder implements CommandLineRunner {
                     .imageUrls(List.of("/images/creatine.jpg", "/images/creatine_blue_rasp.jpg"))
                     .build());
 
-            // Seed Orders for Rahul Sharma
             orderRepository.save(Order.builder()
                     .id("GS-894120")
                     .orderNumber("GS-894120")

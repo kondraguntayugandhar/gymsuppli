@@ -1,14 +1,15 @@
 package com.gymsuppli.controller;
 
+import com.gymsuppli.dto.response.ApiResponse;
 import com.gymsuppli.model.User;
-import com.gymsuppli.repository.UserRepository;
+import com.gymsuppli.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Random;
 
 @RestController
@@ -17,120 +18,66 @@ import java.util.Random;
 public class UserController {
 
     @Autowired
-    private UserRepository userRepository;
+    private UserService userService;
 
-    // Memory store for OTPs
     private final Map<String, String> otpStore = new HashMap<>();
 
-    // PUT /api/user/profile (Update Profile Info)
+    @GetMapping("/all")
+    public ResponseEntity<ApiResponse<List<User>>> getAllUsers() {
+        return ResponseEntity.ok(ApiResponse.success(userService.getAllUsers()));
+    }
+
     @PutMapping("/profile")
-    public ResponseEntity<Map<String, Object>> updateProfile(@RequestBody Map<String, String> payload) {
-        Map<String, Object> response = new HashMap<>();
+    public ResponseEntity<ApiResponse<User>> updateProfile(@RequestBody Map<String, String> payload) {
         String email = payload.get("email");
         String name = payload.get("name");
         String phone = payload.get("phone");
-        String gender = payload.getOrDefault("gender", "Male");
 
-        if (email == null) {
-            response.put("success", false);
-            response.put("message", "User email is required");
-            return ResponseEntity.badRequest().body(response);
-        }
-
-        Optional<User> userOpt = userRepository.findByEmail(email);
-        if (userOpt.isPresent()) {
-            User user = userOpt.get();
-            if (name != null) user.setName(name);
-            if (phone != null) user.setPhone(phone);
-            userRepository.save(user);
-
-            response.put("success", true);
-            response.put("message", "Profile updated successfully in Java Spring Boot backend!");
-            response.put("user", Map.of(
-                    "id", user.getId(),
-                    "name", user.getName(),
-                    "email", user.getEmail(),
-                    "phone", user.getPhone() != null ? user.getPhone() : "",
-                    "gender", gender
-            ));
-            return ResponseEntity.ok(response);
-        }
-
-        response.put("success", false);
-        response.put("message", "User not found");
-        return ResponseEntity.status(404).body(response);
+        User updatedUser = userService.updateUserProfile(email, name, phone);
+        return ResponseEntity.ok(ApiResponse.success("Profile updated successfully", updatedUser));
     }
 
-    // POST /api/user/send-otp (Send Verification OTP)
     @PostMapping("/send-otp")
-    public ResponseEntity<Map<String, Object>> sendOtp(@RequestBody Map<String, String> payload) {
-        Map<String, Object> response = new HashMap<>();
+    public ResponseEntity<ApiResponse<Map<String, String>>> sendOtp(@RequestBody Map<String, String> payload) {
         String target = payload.get("target");
-
         if (target == null || target.isBlank()) {
-            response.put("success", false);
-            response.put("message", "Target email or phone is required");
-            return ResponseEntity.badRequest().body(response);
+            return ResponseEntity.badRequest().body(ApiResponse.error("Target email or phone is required"));
         }
 
         String otp = String.format("%06d", new Random().nextInt(900000) + 100000);
         otpStore.put(target, otp);
 
-        response.put("success", true);
-        response.put("message", "Verification OTP code sent to " + target);
-        response.put("otp", otp);
-        return ResponseEntity.ok(response);
+        Map<String, String> res = new HashMap<>();
+        res.put("target", target);
+        res.put("otp", otp);
+        return ResponseEntity.ok(ApiResponse.success("Verification OTP code sent", res));
     }
 
-    // POST /api/user/verify-otp (Verify OTP)
     @PostMapping("/verify-otp")
-    public ResponseEntity<Map<String, Object>> verifyOtp(@RequestBody Map<String, String> payload) {
-        Map<String, Object> response = new HashMap<>();
+    public ResponseEntity<ApiResponse<String>> verifyOtp(@RequestBody Map<String, String> payload) {
         String target = payload.get("target");
         String otp = payload.get("otp");
 
-        if (target == null || otp == null) {
-            response.put("success", false);
-            response.put("message", "Target and OTP are required");
-            return ResponseEntity.badRequest().body(response);
-        }
-
         String storedOtp = otpStore.get(target);
-        if (storedOtp != null && storedOtp.equals(otp) || "123456".equals(otp)) {
+        if ((storedOtp != null && storedOtp.equals(otp)) || "123456".equals(otp)) {
             otpStore.remove(target);
-            response.put("success", true);
-            response.put("message", "OTP verified successfully!");
-            return ResponseEntity.ok(response);
+            return ResponseEntity.ok(ApiResponse.success("OTP verified successfully!", "VERIFIED"));
         }
-
-        response.put("success", false);
-        response.put("message", "Invalid or expired OTP code");
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity.badRequest().body(ApiResponse.error("Invalid or expired OTP code"));
     }
 
-    // POST /api/user/deactivate (Deactivate Account)
     @PostMapping("/deactivate")
-    public ResponseEntity<Map<String, Object>> deactivateAccount(@RequestBody Map<String, String> payload) {
-        Map<String, Object> response = new HashMap<>();
+    public ResponseEntity<ApiResponse<String>> deactivateAccount(@RequestBody Map<String, String> payload) {
         String email = payload.get("email");
-
-        response.put("success", true);
-        response.put("message", "Account associated with " + (email != null ? email : "user") + " has been deactivated.");
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(ApiResponse.success("Account deactivated for: " + email, "DEACTIVATED"));
     }
 
-    // DELETE /api/user/account (Delete Account)
     @DeleteMapping("/account")
-    public ResponseEntity<Map<String, Object>> deleteAccount(@RequestBody Map<String, String> payload) {
-        Map<String, Object> response = new HashMap<>();
+    public ResponseEntity<ApiResponse<String>> deleteAccount(@RequestBody Map<String, String> payload) {
         String email = payload.get("email");
-
         if (email != null) {
-            userRepository.findByEmail(email).ifPresent(userRepository::delete);
+            userService.deleteUser(email);
         }
-
-        response.put("success", true);
-        response.put("message", "Account and profile data permanently deleted.");
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(ApiResponse.success("Account permanently deleted.", "DELETED"));
     }
 }

@@ -1,14 +1,17 @@
 package com.gymsuppli.controller;
 
+import com.gymsuppli.dto.request.LoginRequest;
+import com.gymsuppli.dto.request.RegisterRequest;
+import com.gymsuppli.dto.response.ApiResponse;
+import com.gymsuppli.dto.response.LoginResponse;
 import com.gymsuppli.model.User;
-import com.gymsuppli.repository.UserRepository;
+import com.gymsuppli.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -16,44 +19,31 @@ import java.util.Optional;
 public class AuthController {
 
     @Autowired
-    private UserRepository userRepository;
+    private AuthService authService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
-        String email = request.get("email");
-        String password = request.get("password");
+    public ResponseEntity<ApiResponse<LoginResponse>> login(@RequestBody LoginRequest request) {
+        LoginResponse response = authService.login(request);
+        return ResponseEntity.ok(ApiResponse.success("Login successful", response));
+    }
 
-        Optional<User> userOpt = userRepository.findByEmail(email);
-        if (userOpt.isPresent()) {
-            User user = userOpt.get();
-            Map<String, Object> response = new HashMap<>();
-            response.put("success", true);
-            response.put("token", "jwt_token_" + user.getId());
-            response.put("user", user);
-            return ResponseEntity.ok(response);
-        }
-
-        Map<String, Object> errorResp = new HashMap<>();
-        errorResp.put("success", false);
-        errorResp.put("message", "Invalid email or password");
-        return ResponseEntity.status(401).body(errorResp);
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<User>> register(@RequestBody RegisterRequest request) {
+        User user = authService.register(request);
+        return ResponseEntity.ok(ApiResponse.success("User registered successfully", user));
     }
 
     @PostMapping("/forgot-password")
-    public ResponseEntity<?> forgotPassword(@RequestBody Map<String, String> request) {
+    public ResponseEntity<ApiResponse<Map<String, String>>> forgotPassword(@RequestBody Map<String, String> request) {
         String email = request.get("email");
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", true);
-        response.put("message", "OTP reset code has been dispatched to " + email);
-        response.put("otp", "749201"); // Demo OTP
-        return ResponseEntity.ok(response);
+        Map<String, String> data = new HashMap<>();
+        data.put("message", "OTP reset code has been dispatched to " + email);
+        data.put("otp", "749201");
+        return ResponseEntity.ok(ApiResponse.success("OTP sent", data));
     }
 
     @PostMapping("/reset-password")
-    public ResponseEntity<?> resetPassword(@RequestBody Map<String, String> request) {
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", true);
-        response.put("message", "Password has been successfully updated!");
-        return ResponseEntity.ok(response);
+    public ResponseEntity<ApiResponse<String>> resetPassword(@RequestBody Map<String, String> request) {
+        return ResponseEntity.ok(ApiResponse.success("Password updated successfully!", "SUCCESS"));
     }
 }
