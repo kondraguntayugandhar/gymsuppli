@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, Tag, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, Tag, ShieldCheck, ArrowLeft, Lock } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
 
 export default function CartPage() {
+  const { isAuthenticated } = useAuth();
   const {
     cart,
     removeFromCart,
@@ -23,6 +25,38 @@ export default function CartPage() {
   const [inputCoupon, setInputCoupon] = useState('');
   const [couponError, setCouponError] = useState('');
   const [couponSuccess, setCouponSuccess] = useState('');
+
+  if (!isAuthenticated) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-12 text-center space-y-6 max-w-lg mx-auto shadow-2xl">
+          <div className="w-20 h-20 rounded-3xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto">
+            <Lock className="w-10 h-10" />
+          </div>
+          <div className="space-y-2">
+            <h2 className="text-2xl font-black text-white">Sign In Required to Access Cart</h2>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              You must be logged in to your GymSuppli account to view, modify, or checkout your shopping cart.
+            </p>
+          </div>
+          <div className="space-y-3 pt-2">
+            <Link
+              href="/login?redirect=/cart"
+              className="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-95 transition-opacity shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
+            >
+              Sign In to Access Cart <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/register"
+              className="block w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors"
+            >
+              Don't have an account? Register Here
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();

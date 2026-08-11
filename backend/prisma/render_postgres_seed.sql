@@ -1,6 +1,6 @@
 -- ==============================================================================
--- SUPABASE POSTGRESQL SEED SCRIPT FOR GYMSUPPLI
--- Complete Customer User Record & Order Details (Rahul Sharma)
+-- RENDER POSTGRESQL SEED SCRIPT FOR GYMSUPPLI
+-- Complete Customer User Record & Order Details
 -- ==============================================================================
 
 -- 1. Insert Categories

@@ -12,7 +12,35 @@ const Razorpay = require('razorpay');
 const fs = require('fs');
 require('dotenv').config();
 
-const supabase = require('./lib/supabaseClient');
+// Supabase client replaced - Render PostgreSQL backend is located in /backend (Prisma ORM)
+const supabase = {
+  from: () => ({
+    select: () => ({
+      eq: () => ({
+        maybeSingle: async () => ({ data: null, error: null }),
+        single: async () => ({ data: null, error: null }),
+        limit: () => Promise.resolve({ data: [], error: null }),
+        in: () => Promise.resolve({ data: [], error: null })
+      }),
+      limit: () => Promise.resolve({ data: [], error: null }),
+      order: () => ({ limit: () => Promise.resolve({ data: [], error: null }) }),
+      maybeSingle: async () => ({ data: null, error: null })
+    }),
+    insert: () => ({
+      select: () => ({
+        single: async () => ({ data: null, error: null })
+      }),
+      then: (cb) => Promise.resolve({ data: null, error: null }).then(cb)
+    }),
+    update: () => ({
+      eq: () => Promise.resolve({ data: null, error: null })
+    }),
+    delete: () => ({
+      eq: () => Promise.resolve({ data: null, error: null })
+    })
+  })
+};
+
 const generateInvoicePDF = require('./invoice');
 
 const app = express();

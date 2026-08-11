@@ -1,7 +1,7 @@
 -- ==============================================================================
--- SUPABASE POSTGRESQL COMPLETE CLEAN SETUP SCRIPT
+-- RENDER POSTGRESQL COMPLETE CLEAN SETUP SCRIPT
 -- Drops old existing tables and creates fresh schema + complete customer data
--- Copy and paste this whole script into your Supabase SQL Editor and click RUN!
+-- Run this script in your Render PostgreSQL database console or via psql!
 -- ==============================================================================
 
 -- 0. Drop existing tables if they exist

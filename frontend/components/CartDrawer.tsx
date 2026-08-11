@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Tag, ShieldCheck } from 'lucide-react';
+import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, Tag, ShieldCheck, Lock } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
 
 export default function CartDrawer() {
+  const { isAuthenticated } = useAuth();
   const {
     cart,
     isCartOpen,
@@ -91,7 +93,26 @@ export default function CartDrawer() {
           </div>
 
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
-            {cart.length === 0 ? (
+            {!isAuthenticated ? (
+              <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
+                <div className="w-16 h-16 rounded-3xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+                  <Lock className="w-8 h-8" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-base font-bold text-white">Sign In Required</p>
+                  <p className="text-xs text-slate-400 max-w-xs">
+                    Please log in to your account to view your saved cart items and proceed to checkout.
+                  </p>
+                </div>
+                <Link
+                  href="/login?redirect=/cart"
+                  onClick={() => setIsCartOpen(false)}
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-95 transition-opacity shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1.5"
+                >
+                  Sign In Now <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            ) : cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
                 <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
                   <ShoppingBag className="w-8 h-8 text-slate-400" />

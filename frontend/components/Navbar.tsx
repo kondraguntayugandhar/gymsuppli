@@ -115,29 +115,41 @@ export default function Navbar() {
             </button>
 
             {/* Wishlist Link */}
-            <Link
-              href="/wishlist"
+            <button
+              onClick={() => {
+                if (!isAuthenticated) {
+                  window.location.href = '/login?redirect=/wishlist';
+                } else {
+                  window.location.href = '/wishlist';
+                }
+              }}
               className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all relative"
               aria-label="Wishlist"
               title="My Wishlist"
             >
               <Heart className="w-5 h-5" />
-              {wishlistCount > 0 && (
+              {isAuthenticated && wishlistCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white text-[11px] font-black rounded-full flex items-center justify-center shadow-md animate-pulse">
                   {wishlistCount}
                 </span>
               )}
-            </Link>
+            </button>
 
             {/* Cart Trigger */}
             <button
-              onClick={() => setIsCartOpen(true)}
+              onClick={() => {
+                if (!isAuthenticated) {
+                  window.location.href = '/login?redirect=/cart';
+                } else {
+                  setIsCartOpen(true);
+                }
+              }}
               className="px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 hover:scale-105 transition-all relative flex items-center gap-2 shadow-sm"
               aria-label="Open Cart"
             >
               <ShoppingBag className="w-4 h-4 text-emerald-400" />
               <span className="hidden sm:inline font-black text-xs">Cart</span>
-              {itemCount > 0 && (
+              {isAuthenticated && itemCount > 0 && (
                 <span className="w-5 h-5 bg-emerald-500 text-slate-950 text-[11px] font-black rounded-full flex items-center justify-center shadow-md">
                   {itemCount}
                 </span>

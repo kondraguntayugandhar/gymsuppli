@@ -2,14 +2,48 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Heart, Trash2, ShoppingBag, ArrowLeft } from 'lucide-react';
+import { Heart, Trash2, ShoppingBag, ArrowLeft, Lock, ArrowRight } from 'lucide-react';
 import { useWishlist } from '@/context/WishlistContext';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
 import { mockProducts } from '@/data/products';
 
 export default function WishlistPage() {
+  const { isAuthenticated } = useAuth();
   const { wishlist, removeFromWishlist } = useWishlist();
   const { addToCart } = useCart();
+
+  if (!isAuthenticated) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-12 text-center space-y-6 max-w-lg mx-auto shadow-2xl">
+          <div className="w-20 h-20 rounded-3xl bg-rose-500/10 text-rose-500 border border-rose-500/20 flex items-center justify-center mx-auto">
+            <Lock className="w-10 h-10" />
+          </div>
+          <div className="space-y-2">
+            <h2 className="text-2xl font-black text-white">Sign In Required to Access Wishlist</h2>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              You must be logged in to your GymSuppli account to view, save, or manage your wishlist items.
+            </p>
+          </div>
+          <div className="space-y-3 pt-2">
+            <Link
+              href="/login?redirect=/wishlist"
+              className="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-95 transition-opacity shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
+            >
+              Sign In to Access Wishlist <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/register"
+              className="block w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors"
+            >
+              Don't have an account? Register Here
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleMoveToCart = (productId: string) => {
     const product = mockProducts.find((p) => p.id === productId);

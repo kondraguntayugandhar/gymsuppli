@@ -32,7 +32,7 @@ async function runE2ETests() {
   // Test 1: Health Check Endpoint
   try {
     const res = await makeRequest({
-      hostname: 'localhost',
+      hostname: '127.0.0.1',
       port: 5000,
       path: '/api/health',
       method: 'GET',
@@ -52,7 +52,7 @@ async function runE2ETests() {
   // Test 2: Categories Listing Endpoint
   try {
     const res = await makeRequest({
-      hostname: 'localhost',
+      hostname: '127.0.0.1',
       port: 5000,
       path: '/api/categories',
       method: 'GET',
@@ -72,7 +72,7 @@ async function runE2ETests() {
   // Test 3: Products Catalog Endpoint (Filtering & Sorting)
   try {
     const res = await makeRequest({
-      hostname: 'localhost',
+      hostname: '127.0.0.1',
       port: 5000,
       path: '/api/products?category=creatine',
       method: 'GET',
@@ -94,7 +94,7 @@ async function runE2ETests() {
   let selectedVariantId = '';
   try {
     const res = await makeRequest({
-      hostname: 'localhost',
+      hostname: '127.0.0.1',
       port: 5000,
       path: '/api/products/pure-micronized-creatine-monohydrate',
       method: 'GET',
@@ -116,7 +116,7 @@ async function runE2ETests() {
   try {
     const res = await makeRequest(
       {
-        hostname: 'localhost',
+        hostname: '127.0.0.1',
         port: 5000,
         path: '/api/coupons/validate',
         method: 'POST',
@@ -142,7 +142,7 @@ async function runE2ETests() {
   try {
     const res = await makeRequest(
       {
-        hostname: 'localhost',
+        hostname: '127.0.0.1',
         port: 5000,
         path: '/api/auth/login',
         method: 'POST',
@@ -168,7 +168,7 @@ async function runE2ETests() {
   try {
     const res = await makeRequest(
       {
-        hostname: 'localhost',
+        hostname: '127.0.0.1',
         port: 5000,
         path: '/api/checkout',
         method: 'POST',

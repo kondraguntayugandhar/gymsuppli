@@ -1,6 +1,5 @@
 const assert = require('assert');
 const http = require('http');
-const supabase = require('../lib/supabaseClient');
 
 const BASE_URL = 'http://localhost:3000';
 
@@ -33,8 +32,8 @@ function postJson(path, body) {
 async function runCancellationTests() {
   console.log('--- RUNNING GUEST ORDER CANCELLATION TESTS ---');
 
-  if (!process.env.SUPABASE_URL || process.env.SUPABASE_URL.includes('placeholder')) {
-    console.log('⚠️ SUPABASE_URL not configured. Skipping active DB tests.');
+  if (!process.env.DATABASE_URL || process.env.DATABASE_URL.includes('placeholder')) {
+    console.log('⚠️ DATABASE_URL not configured. Skipping active DB tests.');
     return;
   }
 

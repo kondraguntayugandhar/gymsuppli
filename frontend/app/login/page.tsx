@@ -1,13 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Mail, Lock, ArrowRight, KeyRound, Dumbbell } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
-export default function CustomerLoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectPath = searchParams.get('redirect') || '/account';
   const { login } = useAuth();
 
   const [email, setEmail] = useState('');
@@ -23,7 +25,7 @@ export default function CustomerLoginPage() {
     try {
       const res = await login(email, password);
       if (res.success) {
-        router.push('/account');
+        router.push(redirectPath);
       } else {
         setError(res.message || 'Invalid customer email or password.');
       }
@@ -121,5 +123,13 @@ export default function CustomerLoginPage() {
 
       </div>
     </div>
+  );
+}
+
+export default function CustomerLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-[85vh] flex items-center justify-center text-slate-400">Loading...</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }
