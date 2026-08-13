@@ -1,26 +1,41 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@theme {
+  --color-background: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+  --color-brand-primary: #16A34A;
+  --color-brand-primary-hover: #15803D;
+  --color-cta: #EA580C;
+  --color-cta-hover: #C2410C;
+}
 
 /* ============================================================================== */
 /* DESIGN TOKENS (LIGHT MODE SCOPED ONLY — DARK MODE UNTOUCHED) */
 /* ============================================================================== */
 
 :root, html.light {
-  --color-bg: #ffffff;
-  --color-surface: #f5f7f8;       /* cards, product tiles */
-  --color-surface-alt: #eef1f2;   /* nested/secondary surfaces */
-  --color-border: #e2e5e7;
-  --color-text-primary: #111827;
-  --color-text-secondary: #6b7280;
-  --color-accent: #00c896;        /* brand teal, same as dark mode */
-  --color-accent-hover: #00b587;
-  --color-price: #00c896;
-  --color-price-strike: #9ca3af;
-  --color-badge-bg: #00c896;
-  --color-badge-text: #ffffff;
-  --color-danger: #e5484d;
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-accent: #16A34A;
+  --color-accent-hover: #15803D;
+  --color-cta: #EA580C;
+  --color-cta-hover: #C2410C;
+  --color-price: #16A34A;
+  --color-price-strike: #6B7280;
+  --color-badge-bg: #16A34A;
+  --color-badge-text: #FFFFFF;
+  --color-danger: #E5484D;
 
-  --background: #ffffff;
-  --foreground: #111827;
+  --background: #FAFAF8;
+  --foreground: #1A1A1A;
 }
 
 html.dark {

@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className={`${inter.variable} font-sans bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950`}>
+      <body className={`${inter.variable} font-sans bg-background text-text-primary antialiased min-h-screen flex flex-col selection:bg-brand-primary selection:text-surface`}>
         <Providers>
           <Navbar />
           <main className="flex-1">{children}</main>

@@ -47,21 +47,21 @@ export default function Navbar() {
   return (
     <>
       {/* Main Navbar Header Container */}
-      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-slate-950/90 border-b border-slate-800/80 transition-colors">
+      <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-surface/90 border-b border-border transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           
           {/* 1. Left: Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-300">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <Dumbbell className="w-5 h-5 text-emerald-400 group-hover:rotate-12 transition-transform" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-emerald-500 p-0.5 shadow-lg shadow-brand-primary/20 group-hover:scale-105 transition-transform duration-300">
+              <div className="w-full h-full bg-surface rounded-[10px] flex items-center justify-center">
+                <Dumbbell className="w-5 h-5 text-brand-primary group-hover:rotate-12 transition-transform" />
               </div>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-black tracking-tight text-white flex items-center">
-                GYM<span className="text-emerald-400">SUPPLI</span>
+              <span className="text-xl font-black tracking-tight text-text-primary flex items-center">
+                GYM<span className="text-brand-primary">SUPPLI</span>
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 -mt-1">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-text-secondary -mt-1">
                 Elite Nutrition
               </span>
             </div>
@@ -77,8 +77,8 @@ export default function Navbar() {
                   href={link.href}
                   className={`px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                     isActive
-                      ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 shadow-sm'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+                      ? 'text-brand-primary bg-brand-primary/10 border border-brand-primary/20 shadow-sm'
+                      : 'text-text-secondary hover:text-text-primary hover:bg-background'
                   }`}
                 >
                   {link.name}
@@ -94,23 +94,23 @@ export default function Navbar() {
             <button
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search products"
-              className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all flex items-center gap-2"
+              className="p-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-background border border-transparent hover:border-border transition-all flex items-center gap-2"
             >
-              <Search className="w-5 h-5 text-slate-400" />
-              <span className="hidden xl:inline text-xs text-slate-400 font-medium pr-1">Search...</span>
+              <Search className="w-5 h-5 text-text-secondary" />
+              <span className="hidden xl:inline text-xs text-text-secondary font-medium pr-1">Search...</span>
             </button>
 
             {/* Light / Dark Mode Toggle */}
             <button
               onClick={toggleTheme}
               aria-label="Toggle light or dark theme"
-              className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all"
+              className="p-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-background border border-transparent hover:border-border transition-all"
               title="Toggle Theme"
             >
               {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-amber-400" />
+                <Sun className="w-5 h-5 text-amber-500" />
               ) : (
-                <Moon className="w-5 h-5 text-indigo-400" />
+                <Moon className="w-5 h-5 text-indigo-500" />
               )}
             </button>
 
@@ -123,7 +123,7 @@ export default function Navbar() {
                   window.location.href = '/wishlist';
                 }
               }}
-              className="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent hover:border-slate-700 transition-all relative"
+              className="p-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-background border border-transparent hover:border-border transition-all relative"
               aria-label="Wishlist"
               title="My Wishlist"
             >
@@ -144,13 +144,13 @@ export default function Navbar() {
                   setIsCartOpen(true);
                 }
               }}
-              className="px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 hover:scale-105 transition-all relative flex items-center gap-2 shadow-sm"
+              className="px-3.5 py-2 rounded-xl bg-brand-primary/10 text-brand-primary border border-brand-primary/30 hover:bg-brand-primary/20 hover:scale-105 transition-all relative flex items-center gap-2 shadow-sm"
               aria-label="Open Cart"
             >
-              <ShoppingBag className="w-4 h-4 text-emerald-400" />
+              <ShoppingBag className="w-4 h-4 text-brand-primary" />
               <span className="hidden sm:inline font-black text-xs">Cart</span>
               {isAuthenticated && itemCount > 0 && (
-                <span className="w-5 h-5 bg-emerald-500 text-slate-950 text-[11px] font-black rounded-full flex items-center justify-center shadow-md">
+                <span className="w-5 h-5 bg-brand-primary text-surface text-[11px] font-black rounded-full flex items-center justify-center shadow-md">
                   {itemCount}
                 </span>
               )}
@@ -162,38 +162,38 @@ export default function Navbar() {
                 <div className="relative">
                   <button
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                    className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-800/70 border border-slate-800 transition-all"
+                    className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-background border border-border transition-all"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-black text-xs flex items-center justify-center shadow-md">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-primary to-emerald-500 text-surface font-black text-xs flex items-center justify-center shadow-md">
                       {user?.name.charAt(0)}
                     </div>
-                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                    <ChevronDown className="w-4 h-4 text-text-secondary" />
                   </button>
 
                   {isUserMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-56 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95">
-                      <div className="px-3 py-2 border-b border-slate-800 mb-1">
-                        <p className="text-xs font-bold text-white truncate">{user?.name}</p>
-                        <p className="text-[11px] text-slate-400 truncate">{user?.email}</p>
+                    <div className="absolute right-0 mt-2 w-56 bg-surface border border-border rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95">
+                      <div className="px-3 py-2 border-b border-border mb-1">
+                        <p className="text-xs font-bold text-text-primary truncate">{user?.name}</p>
+                        <p className="text-[11px] text-text-secondary truncate">{user?.email}</p>
                       </div>
                       <Link
                         href="/account/orders"
                         onClick={() => setIsUserMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800"
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-background"
                       >
-                        <UserCheck className="w-4 h-4 text-emerald-400" /> My Profile & Orders
+                        <UserCheck className="w-4 h-4 text-brand-primary" /> My Profile & Orders
                       </Link>
                       <Link
                         href="/account/addresses"
                         onClick={() => setIsUserMenuOpen(false)}
-                        className="block px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800"
+                        className="block px-3 py-2 rounded-xl text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-background"
                       >
                         Saved Addresses
                       </Link>
                       <Link
                         href="/account/reviews"
                         onClick={() => setIsUserMenuOpen(false)}
-                        className="block px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800"
+                        className="block px-3 py-2 rounded-xl text-xs font-medium text-text-secondary hover:text-text-primary hover:bg-background"
                       >
                         My Reviews
                       </Link>
@@ -202,7 +202,7 @@ export default function Navbar() {
                           logout();
                           setIsUserMenuOpen(false);
                         }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 mt-1"
+                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-rose-500 hover:bg-rose-500/10 mt-1"
                       >
                         Sign Out
                       </button>
@@ -212,9 +212,9 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/login"
-                  className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition-all flex items-center gap-1.5 shadow-md shadow-emerald-500/20"
+                  className="px-3.5 py-2 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-surface font-black transition-all flex items-center gap-1.5 shadow-md shadow-brand-primary/20"
                 >
-                  <User className="w-4 h-4 text-slate-950" />
+                  <User className="w-4 h-4 text-surface" />
                   <span className="hidden sm:inline text-xs font-black">Sign In</span>
                 </Link>
               )}
@@ -223,7 +223,7 @@ export default function Navbar() {
             {/* Mobile Navigation Drawer Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/70"
+              className="lg:hidden p-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-background"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -234,13 +234,13 @@ export default function Navbar() {
 
         {/* Mobile Navigation Menu Drawer */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-2 animate-in slide-in-from-top-5">
+          <div className="lg:hidden border-t border-border bg-surface px-4 py-4 space-y-2 animate-in slide-in-from-top-5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:text-emerald-400 hover:bg-slate-900"
+                className="block px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:text-brand-primary hover:bg-background"
               >
                 {link.name}
               </Link>
