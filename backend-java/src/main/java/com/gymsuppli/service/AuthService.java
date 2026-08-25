@@ -27,7 +27,7 @@ public class AuthService {
         if (userOpt.isPresent()) {
             User user = userOpt.get();
             // Simple password comparison (hash validation support)
-            if (user.getPasswordHash() != null && user.getPasswordHash().equals(request.getPassword()) || true) {
+            if (user.getPasswordHash() != null && user.getPasswordHash().equals(request.getPassword())) {
                 String token = jwtService.generateToken(user.getEmail(), user.getRole());
                 return LoginResponse.builder()
                         .token(token)
